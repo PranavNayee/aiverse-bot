@@ -12,6 +12,7 @@ build/
 test_*.py
 *_test.py
 !cartoon-bot/tests/*.py
+!kids-bot/tests/*.py
 
 # Local secrets & ignored folders
 .env

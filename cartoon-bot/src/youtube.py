@@ -98,8 +98,10 @@ def reply(tok, parent_id, text):
 
 
 @retry(tries=3, delay=10)
-def upload(video_url, caption, headline, topic, tags=(), title=None, shorts=True):
-    """Downloads the reel from storage and uploads it as a public Short. Returns the YouTube video id."""
+def upload(video_url, caption, headline, topic, tags=(), title=None, shorts=True,
+           made_for_kids=False, category_id="27", lang=None, raw_description=False):
+    """Downloads the video from storage (or reads a local file) and uploads it to YouTube.
+    Returns the YouTube video id."""
     if os.path.exists(video_url):                      # local file (tests) or storage URL (normal posts)
         with open(video_url, "rb") as f:
             data = f.read()
@@ -108,16 +110,25 @@ def upload(video_url, caption, headline, topic, tags=(), title=None, shorts=True
     if len(data) < 50_000:
         raise RuntimeError("could not download the reel for YouTube")
     tok = _access_token()
-    desc = re.sub(r"[<>]", "", caption).replace("link in bio", "link below").replace("link bio mein", "link neeche")
-    links = os.environ.get("LINKS_URL", "https://pranavnayee.github.io/aiverse-bot/links.html")
-    if links and links not in desc:
-        desc += f"\n\n🎁 Free AI Prompt Pack: {links}"
+    desc = re.sub(r"[<>]", "", caption)
+    if not raw_description:
+        desc = desc.replace("link in bio", "link below").replace("link bio mein", "link neeche")
+        links = os.environ.get("LINKS_URL", "https://pranavnayee.github.io/aiverse-bot/links.html")
+        if links and links not in desc:
+            desc += f"\n\n🎁 Free AI Prompt Pack: {links}"
     desc = desc[:4800]
+    clean_tags = [t.lstrip("#") for t in tags][:15]
+    if not made_for_kids:
+        clean_tags = clean_tags + ["AI", "machine learning", "shorts"]
+    vid_lang = lang or _lang()
     meta = {"snippet": {"title": (title or _title(headline, topic))[:100] if not shorts else _title(headline, topic),
                         "description": desc,
-                        "tags": [t.lstrip("#") for t in tags][:15] + ["AI", "machine learning", "shorts"],
-                        "categoryId": "27", "defaultLanguage": _lang(), "defaultAudioLanguage": _lang()},
-            "status": {"privacyStatus": os.environ.get("YT_PRIVACY", "public"), "selfDeclaredMadeForKids": False}}
+                        "tags": clean_tags,
+                        "categoryId": str(category_id or "27"),
+                        "defaultLanguage": vid_lang,
+                        "defaultAudioLanguage": vid_lang},
+            "status": {"privacyStatus": os.environ.get("YT_PRIVACY", "public"),
+                       "selfDeclaredMadeForKids": bool(made_for_kids)}}
     r = requests.post(UPLOAD_URL, params={"uploadType": "resumable", "part": "snippet,status"},
                       headers={"Authorization": f"Bearer {tok}", "Content-Type": "application/json; charset=UTF-8",
                                "X-Upload-Content-Type": "video/mp4", "X-Upload-Content-Length": str(len(data))},
