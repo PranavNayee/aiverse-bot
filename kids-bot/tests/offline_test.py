@@ -117,7 +117,7 @@ def run_offline_tests():
         assert im_cut.getpixel((0, 0))[3] == 0
         assert im_cut.getpixel((im_cut.width // 2, im_cut.height // 2))[3] > 200
 
-        auto_cast = characters.ensure_cast(b1["cast"], cast_dir=os.path.join(tmp, "auto_cast"), provider="auto")
+        auto_cast = characters.ensure_cast(b1["cast"], cast_dir=os.path.join(tmp, "auto_cast"), provider="hf")
         assert all(v["mode"] == "procedural" for v in auto_cast.values())
 
         nb_path = os.path.join(ROOT, "notebooks", "acestep_kids_song.ipynb")
