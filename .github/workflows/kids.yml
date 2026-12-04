@@ -140,7 +140,7 @@ jobs:
           TIMEZONE: ${{ vars.TIMEZONE || 'Asia/Kolkata' }}
           MUSIC_PROVIDER: ${{ inputs.music_provider || 'auto' }}
           IMAGE_PROVIDER: ${{ inputs.image_provider || 'auto' }}
-          REVIEW_MODE: ${{ vars.REVIEW_MODE || 'approve' }}
+          KIDS_REVIEW_MODE: ${{ vars.KIDS_REVIEW_MODE || 'auto' }}
           YT_PRIVACY: ${{ vars.YT_PRIVACY || 'public' }}
       - name: Upload video & metadata artifacts (dry runs or errors)
         if: ${{ always() && (failure() || inputs.dry_run == true || vars.KIDS_DRY_RUN == 'true') }}

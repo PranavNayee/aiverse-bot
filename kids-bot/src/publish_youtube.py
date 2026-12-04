@@ -54,10 +54,11 @@ def record_shared_history(entry, history_path=None):
 
 
 def effective_review_mode(history_path=None):
-    """Enforce human Telegram approval before the first 20 uploads."""
-    hist = load_shared_history(history_path)
-    if len(hist.get("episodes", [])) < C.HUMAN_REVIEW_LIMIT:
-        return "approve"
+    """Return configured review mode (default 'auto' for unattended best-time posting)."""
+    if C.HUMAN_REVIEW_LIMIT > 0:
+        hist = load_shared_history(history_path)
+        if len(hist.get("episodes", [])) < C.HUMAN_REVIEW_LIMIT:
+            return "approve"
     return C.REVIEW_MODE
 
 
@@ -175,16 +176,17 @@ def publish_episode(
                 f"Update TELEGRAM_BOT_TOKEN/TELEGRAM_CHAT_ID in GitHub Secrets, or re-run with force_approve=true."
             )
 
-    # Wait/poll loop for Telegram approval & optimal posting slot (when wait=True)
+    # Wait/poll loop for optional Telegram approval & optimal posting slot (when wait=True)
     deadline = time.time() + C.MAX_WAIT_MINUTES * 60
     cmd = None
     while True:
-        if not force_approve:
+        if not force_approve and (tg_ok or review_mode == "approve"):
             cmd = notify.latest_command(since_ts - 600)
             if cmd == "skip":
                 res = {"status": "skipped", "slot": slot_key, "history_recorded": False}
                 write_json(result_path, res)
-                notify.text(f"🗑️ Discarded kids video: {meta['title']}")
+                if tg_ok:
+                    notify.text(f"🗑️ Discarded kids video: {meta['title']}")
                 return res
             if review_mode == "approve" and cmd not in ("post", "post_now"):
                 if not wait or time.time() >= deadline:
@@ -253,7 +255,7 @@ def publish_episode(
         history_path=history_path,
     )
 
-    if not skip_telegram:
+    if not skip_telegram and tg_ok:
         notify.text(f"✅ Uploaded Kids Video to YouTube!\n{meta['title']}\nhttps://youtu.be/{yt_id}")
 
     res = {

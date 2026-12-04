@@ -52,11 +52,11 @@ KIDS_SEED = _int("KIDS_SEED", 42)
 MUSIC_PROVIDER = (env("MUSIC_PROVIDER", "auto") or "auto").strip().lower()
 IMAGE_PROVIDER = (env("IMAGE_PROVIDER", "auto") or "auto").strip().lower()
 
-# Safe publishing defaults: DRY_RUN=true and REVIEW_MODE=approve
+# Safe publishing defaults: DRY_RUN=true locally; REVIEW_MODE=auto for unattended best-time posting
 DRY_RUN = flag("DRY_RUN", "true")
-REVIEW_MODE = (env("REVIEW_MODE", "approve") or "approve").strip().lower()
+REVIEW_MODE = (env("KIDS_REVIEW_MODE", env("REVIEW_MODE", "auto")) or "auto").strip().lower()
 REVIEW_HOURS = _float("REVIEW_HOURS", 2.0)
-HUMAN_REVIEW_LIMIT = _int("KIDS_HUMAN_REVIEW_LIMIT", 20)
+HUMAN_REVIEW_LIMIT = _int("KIDS_HUMAN_REVIEW_LIMIT", 0)
 
 # ---------------- Video / Audio Specs ----------------
 WIDTH = 1920

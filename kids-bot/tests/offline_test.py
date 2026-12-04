@@ -29,7 +29,7 @@ for k in ("GEMINI_API_KEY", "GROQ_API_KEY", "HF_TOKEN", "POLLINATIONS_API_KEY",
           "TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID"):
     os.environ.pop(k, None)
 os.environ["DRY_RUN"] = "true"
-os.environ["REVIEW_MODE"] = "approve"
+os.environ["KIDS_REVIEW_MODE"] = "auto"
 
 import config as C           # noqa: E402
 import topics              # noqa: E402
@@ -53,7 +53,7 @@ def ok(name):
 def run_offline_tests():
     # 1. Config safe defaults
     assert C.DRY_RUN is True, "DRY_RUN must default to True"
-    assert C.REVIEW_MODE == "approve", "REVIEW_MODE must default to approve"
+    assert C.REVIEW_MODE == "auto", "KIDS_REVIEW_MODE must default to auto for unattended posting"
     assert 60 <= C.KIDS_VIDEO_SECONDS <= 150
     ok("config safe defaults")
 
@@ -185,7 +185,7 @@ def run_offline_tests():
         assert res["publish"]["payload"]["madeForKids"] is True
         assert res["publish"]["payload"]["selfDeclaredMadeForKids"] is True
         assert not os.path.exists(pipe_hist), "History must NOT be written during DRY_RUN"
-        assert publish_youtube.effective_review_mode(pipe_hist) == "approve"
+        assert publish_youtube.effective_review_mode(pipe_hist) == "auto"
         ok("thumbnail (1280x720), metadata (hashtags + madeForKids=true) & DRY_RUN safety")
 
         # Verify resumable per-step caching (second run reuses cached final.mp4 immediately)
@@ -202,10 +202,12 @@ def run_offline_tests():
         assert os.path.getmtime(res2["final_mp4"]) == mtime_before
         ok("resumable per-step caching")
 
-        # Verify publish_episode fails fast when dry_run=False and Telegram is unconfigured/invalid
+        # Verify publish_episode fails fast if approve mode is explicitly requested with invalid Telegram
         os.environ["YT_CLIENT_ID"] = "dummy"
         os.environ["YT_CLIENT_SECRET"] = "dummy"
         os.environ["YT_REFRESH_TOKEN"] = "dummy"
+        prev_rev = C.REVIEW_MODE
+        C.REVIEW_MODE = "approve"
         try:
             failed_fast = False
             try:
@@ -215,11 +217,12 @@ def run_offline_tests():
                 )
             except RuntimeError as e:
                 failed_fast = "Telegram" in str(e)
-            assert failed_fast, "publish_episode must fail fast when Telegram is invalid instead of hanging"
+            assert failed_fast, "publish_episode must fail fast when approve mode is enabled and Telegram is invalid"
         finally:
+            C.REVIEW_MODE = prev_rev
             for k in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN"):
                 os.environ.pop(k, None)
-        ok("publish_youtube Telegram preflight fail-fast")
+        ok("publish_youtube auto mode & Telegram preflight fail-fast")
 
 
 if __name__ == "__main__":
