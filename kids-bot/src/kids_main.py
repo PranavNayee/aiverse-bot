@@ -35,6 +35,7 @@ def run_pipeline(
     force=False,
     skip_telegram=False,
     force_approve=False,
+    post_now=False,
     wait_publish=False,
     history_path=None,
     work_root=None,
@@ -169,6 +170,7 @@ def run_pipeline(
         history_path=hpath,
         skip_telegram=skip_telegram,
         force_approve=force_approve,
+        post_now=post_now,
         wait=wait_publish,
     )
 
@@ -195,6 +197,7 @@ def main():
     p.add_argument("--force", action="store_true", help="Recompute cached steps")
     p.add_argument("--skip-telegram", action="store_true", help="Skip sending Telegram preview")
     p.add_argument("--force-approve", action="store_true", help="Bypass Telegram /post wait (only when DRY_RUN=false)")
+    p.add_argument("--post-now", action="store_true", help="Upload immediately instead of waiting for the 18:00 IST slot")
     p.add_argument("--no-wait", dest="wait_publish", action="store_false", help="Exit immediately if awaiting Telegram /post")
     p.set_defaults(wait_publish=True)
     g = p.add_mutually_exclusive_group()
@@ -214,6 +217,7 @@ def main():
         force=args.force,
         skip_telegram=args.skip_telegram,
         force_approve=args.force_approve,
+        post_now=args.post_now,
         wait_publish=args.wait_publish,
     )
     log("Done:", res.get("episode_id"), res.get("publish", {}).get("status", res.get("stop_after", "ok")))

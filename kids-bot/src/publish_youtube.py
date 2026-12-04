@@ -8,6 +8,7 @@ Guarantees:
 """
 import os
 import time
+import requests
 
 import config as C
 import topics
@@ -60,10 +61,26 @@ def effective_review_mode(history_path=None):
     return C.REVIEW_MODE
 
 
+def telegram_ready():
+    """Verify TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID before waiting for /post."""
+    tok = notify._clean_token()
+    chat_id = str(C.TELEGRAM_CHAT_ID() or "").strip()
+    if not tok or tok == "test" or not chat_id or chat_id == "test":
+        return False, "TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID is not configured"
+    try:
+        r = requests.get(notify._api("getMe"), timeout=15)
+        if r.status_code != 200:
+            return False, f"Telegram bot token invalid ({r.status_code} {r.text[:120]})"
+        return True, "ok"
+    except requests.RequestException as e:
+        return False, f"Telegram unreachable: {e}"
+
+
 def send_telegram_preview(video_path, thumb_path, meta, slot_dt):
-    """Send preview video + caption + hashtags to Telegram if bot credentials are set."""
-    if not C.TELEGRAM_TOKEN() or not C.TELEGRAM_CHAT_ID():
-        log("Telegram credentials not configured; skipping preview notification.")
+    """Send preview video + caption + hashtags to Telegram if bot credentials are valid."""
+    ok, reason = telegram_ready()
+    if not ok:
+        log(f"Telegram preview skipped: {reason}")
         return False
     hashtags = " ".join(meta.get("hashtags", []))
     cap = (
@@ -105,6 +122,7 @@ def publish_episode(
     history_path=None,
     skip_telegram=False,
     force_approve=False,
+    post_now=False,
     wait=False,
     preview_ts=None,
 ):
@@ -118,8 +136,9 @@ def publish_episode(
     payload = build_youtube_payload(video_path, thumb_path, meta)
 
     since_ts = int(preview_ts or time.time())
+    tg_ok = False
     if not skip_telegram:
-        send_telegram_preview(video_path, thumb_path, meta, slot_dt)
+        tg_ok = send_telegram_preview(video_path, thumb_path, meta, slot_dt)
 
     result_path = os.path.join(work_dir, "publish_result.json")
     if is_dry:
@@ -128,6 +147,7 @@ def publish_episode(
             "slot": slot_key,
             "review_mode": review_mode,
             "youtube_enabled": youtube.enabled(),
+            "telegram_ok": tg_ok,
             "payload": payload,
             "history_recorded": False,
         }
@@ -137,6 +157,23 @@ def publish_episode(
 
     if not youtube.enabled():
         raise RuntimeError("YouTube credentials missing (YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN)")
+
+    # Never spin for hours waiting on /post if Telegram itself is invalid/unreachable
+    if not force_approve and review_mode == "approve":
+        tg_valid, tg_reason = telegram_ready()
+        if not tg_valid:
+            res = {
+                "status": "telegram_error",
+                "slot": slot_key,
+                "review_mode": review_mode,
+                "error": tg_reason,
+                "history_recorded": False,
+            }
+            write_json(result_path, res)
+            raise RuntimeError(
+                f"Cannot wait for Telegram /post approval: {tg_reason}. "
+                f"Update TELEGRAM_BOT_TOKEN/TELEGRAM_CHAT_ID in GitHub Secrets, or re-run with force_approve=true."
+            )
 
     # Wait/poll loop for Telegram approval & optimal posting slot (when wait=True)
     deadline = time.time() + C.MAX_WAIT_MINUTES * 60
@@ -165,7 +202,7 @@ def publish_episode(
                 continue
 
         wait_s = slot_dt.timestamp() - time.time()
-        if cmd != "post_now" and not force_approve and wait_s > 0:
+        if cmd != "post_now" and not post_now and not force_approve and wait_s > 0:
             if not wait or wait_s > C.MAX_WAIT_MINUTES * 60 or time.time() >= deadline:
                 res = {
                     "status": "not_due",

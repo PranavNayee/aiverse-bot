@@ -202,6 +202,25 @@ def run_offline_tests():
         assert os.path.getmtime(res2["final_mp4"]) == mtime_before
         ok("resumable per-step caching")
 
+        # Verify publish_episode fails fast when dry_run=False and Telegram is unconfigured/invalid
+        os.environ["YT_CLIENT_ID"] = "dummy"
+        os.environ["YT_CLIENT_SECRET"] = "dummy"
+        os.environ["YT_REFRESH_TOKEN"] = "dummy"
+        try:
+            failed_fast = False
+            try:
+                publish_youtube.publish_episode(
+                    res["final_mp4"], res["thumbnail"], meta, b1, song, res["work_dir"],
+                    dry_run=False, history_path=pipe_hist, skip_telegram=True, wait=True,
+                )
+            except RuntimeError as e:
+                failed_fast = "Telegram" in str(e)
+            assert failed_fast, "publish_episode must fail fast when Telegram is invalid instead of hanging"
+        finally:
+            for k in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN"):
+                os.environ.pop(k, None)
+        ok("publish_youtube Telegram preflight fail-fast")
+
 
 if __name__ == "__main__":
     run_offline_tests()

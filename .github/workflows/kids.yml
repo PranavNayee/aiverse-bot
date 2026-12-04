@@ -34,6 +34,14 @@ on:
         description: "Dry run only (true = preview/artifacts only, never upload)"
         type: boolean
         default: true
+      post_now:
+        description: "Upload immediately instead of waiting for 18:00 IST slot (with dry_run=false)"
+        type: boolean
+        default: false
+      force_approve:
+        description: "Bypass Telegram /post wait if Telegram bot token is unavailable (with dry_run=false)"
+        type: boolean
+        default: false
       use_stub:
         description: "Use offline stub lyrics/guide audio (no LLM API keys needed)"
         type: boolean
@@ -82,6 +90,12 @@ jobs:
           if [ "$INPUT_USE_STUB" = "true" ]; then
             set -- "$@" --stub
           fi
+          if [ "$INPUT_FORCE_APPROVE" = "true" ]; then
+            set -- "$@" --force-approve
+          fi
+          if [ "$INPUT_POST_NOW" = "true" ]; then
+            set -- "$@" --post-now
+          fi
           if [ "$GITHUB_EVENT_NAME" = "schedule" ]; then
             export KIDS_SCHEDULED=true
             if [ "${KIDS_DRY_RUN:-false}" = "true" ]; then
@@ -105,6 +119,8 @@ jobs:
           INPUT_THEME: ${{ inputs.theme }}
           INPUT_USE_STUB: ${{ inputs.use_stub }}
           INPUT_DRY_RUN: ${{ inputs.dry_run }}
+          INPUT_FORCE_APPROVE: ${{ inputs.force_approve }}
+          INPUT_POST_NOW: ${{ inputs.post_now }}
           KIDS_DRY_RUN: ${{ vars.KIDS_DRY_RUN || 'false' }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
@@ -126,8 +142,8 @@ jobs:
           IMAGE_PROVIDER: ${{ inputs.image_provider || 'auto' }}
           REVIEW_MODE: ${{ vars.REVIEW_MODE || 'approve' }}
           YT_PRIVACY: ${{ vars.YT_PRIVACY || 'public' }}
-      - name: Upload preview artifacts (dry runs)
-        if: ${{ always() && (inputs.dry_run == true || vars.KIDS_DRY_RUN == 'true') }}
+      - name: Upload video & metadata artifacts (dry runs or errors)
+        if: ${{ always() && (failure() || inputs.dry_run == true || vars.KIDS_DRY_RUN == 'true') }}
         uses: actions/upload-artifact@v4
         with:
           name: kids-video-preview
@@ -135,4 +151,5 @@ jobs:
             kids-bot/work/**/final.mp4
             kids-bot/work/**/thumbnail.jpg
             kids-bot/work/**/metadata.json
+            kids-bot/work/**/publish_result.json
           if-no-files-found: ignore
