@@ -20,7 +20,7 @@ def _detect_setting(prompt_text):
     p = (prompt_text or "").lower()
     if any(w in p for w in ("bath", "tub", "bubble", "soap", "wash")):
         return "bath"
-    if any(w in p for w in ("night", "moon", "bed", "sleep", "star")):
+    if any(w in p for w in ("night", "moon", "bed", "sleep", "lullaby")):
         return "night"
     if any(w in p for w in ("pond", "duck", "water", "rain", "puddle")):
         return "pond"
