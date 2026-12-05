@@ -236,15 +236,17 @@ def _match_theme(theme_query):
     }
 
 
-def pick_topic(theme=None, history_path=None, seed=None, slot_dt=None):
-    """Pick an unrepeated weekly-series topic (or match --theme) plus rotated palette, melody, and cast."""
+def pick_topic(theme=None, history_path=None, seed=None, slot_dt=None, override=None):
+    """Pick an unrepeated weekly-series or calendar topic (or match --theme) plus rotated palette, melody, and cast."""
     hist = load_history(history_path)
     episodes = hist.get("episodes", [])
     recent_ids = {e.get("topic_id") for e in episodes[-len(CURRICULUM):] if e.get("topic_id")}
     recent_palettes = [e.get("palette_name") for e in episodes[-2:]]
     recent_melodies = [e.get("melody_mode") for e in episodes[-2:]]
 
-    if theme:
+    if override:
+        chosen = dict(override["topic"])
+    elif theme:
         chosen = _match_theme(theme)
     else:
         allowed_cats = set(weekly_categories(slot_dt))
@@ -275,6 +277,15 @@ def pick_topic(theme=None, history_path=None, seed=None, slot_dt=None):
         ["pip_bunny", "milo_bear", "tara_bird"],
     ]
     cast = cast_rotation[ep_idx % len(cast_rotation)]
+
+    if override:
+        by_name = {p["name"]: p for p in PALETTES}
+        if override.get("palette_name") in by_name and not is_bedtime:
+            palette = by_name[override["palette_name"]]
+        if override.get("melody_mode") in set(MELODY_MODES) | {"lullaby_c"}:
+            melody = override["melody_mode"]
+        if override.get("cast"):
+            cast = list(override["cast"])
 
     seed_material = f"{chosen['id']}:{ep_idx}:{C.KIDS_SEED}"
     ep_seed = int(hashlib.sha256(seed_material.encode()).hexdigest()[:8], 16)

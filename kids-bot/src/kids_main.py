@@ -15,6 +15,7 @@ import compose
 import thumbnail
 import metadata
 import publish_youtube
+import calendar_plan
 from util import log, read_json, write_json
 
 
@@ -40,6 +41,7 @@ def run_pipeline(
     history_path=None,
     work_root=None,
     cast_dir=None,
+    override=None,
 ):
     """Run the full kids-bot pipeline with resumable step caching."""
     is_dry = C.DRY_RUN if dry_run is None else bool(dry_run)
@@ -60,17 +62,17 @@ def run_pipeline(
             log(f"Slot {today_slot} already published today; exiting cleanly.")
             return {"status": "already_posted_today", "slot": today_slot}
 
-    # 1. Topic (resumable, aligned to Sunny Sprouts weekly series for target_slot)
+    # 1. Topic (resumable, aligned to master calendar override or Sunny Sprouts weekly series)
     if episode_id:
         ep_dir = os.path.join(wroot, episode_id)
         topic_file = os.path.join(ep_dir, "topic.json")
         topic_bundle = read_json(topic_file) if (not force and os.path.exists(topic_file)) else None
         if topic_bundle is None:
-            topic_bundle = topics.pick_topic(theme=theme, history_path=hpath, slot_dt=target_slot)
+            topic_bundle = topics.pick_topic(theme=theme, history_path=hpath, slot_dt=target_slot, override=override)
             os.makedirs(ep_dir, exist_ok=True)
             write_json(topic_file, topic_bundle)
     else:
-        topic_bundle = topics.pick_topic(theme=theme, history_path=hpath, slot_dt=target_slot)
+        topic_bundle = topics.pick_topic(theme=theme, history_path=hpath, slot_dt=target_slot, override=override)
         episode_id = _make_episode_id(topic_bundle["topic"]["id"])
         ep_dir = os.path.join(wroot, episode_id)
         os.makedirs(ep_dir, exist_ok=True)
@@ -198,6 +200,9 @@ def main():
     p.add_argument("--force", action="store_true", help="Recompute cached steps")
     p.add_argument("--skip-telegram", action="store_true", help="Skip sending Telegram preview")
     p.add_argument("--force-approve", action="store_true", help="Bypass Telegram /post wait (only when DRY_RUN=false)")
+    p.add_argument("--calendar", nargs="?", const="auto", default=None, help="Use plan/master_calendar.json (optionally pass a path)")
+    p.add_argument("--calendar-auto", action="store_true", help="Use master_calendar.json if today has an entry, else fall back to weekly series")
+    p.add_argument("--date", default=None, help="Calendar date YYYY-MM-DD (default: today in IST)")
     p.add_argument("--post-now", action="store_true", help="Upload immediately instead of waiting for the 18:00 IST slot")
     p.add_argument("--no-wait", dest="wait_publish", action="store_false", help="Exit immediately if awaiting Telegram /post")
     p.set_defaults(wait_publish=True)
@@ -207,12 +212,27 @@ def main():
     p.set_defaults(dry_run=None)
 
     args = p.parse_args()
+    override, cal_entry = None, None
+    if args.calendar or (args.calendar_auto and not args.theme):
+        cal_path = None if args.calendar in (None, "auto") else args.calendar
+        cal_entry = calendar_plan.entry_for(args.date, cal_path)
+        if cal_entry is None:
+            if args.calendar:
+                log("No calendar entry for this date; nothing to post. Exiting cleanly.")
+                return
+            log("Date outside master_calendar.json range; falling back to Sunny Sprouts weekly series.")
+        else:
+            override = calendar_plan.to_override(cal_entry)
+            calendar_plan.apply_post_time(cal_entry)
+            log(f"Calendar day {cal_entry['day']} ({cal_entry['date']}): {cal_entry['topic']['title_hint']} [{cal_entry['language']}]")
+
     res = run_pipeline(
+        override=override,
         theme=args.theme,
         dry_run=args.dry_run,
         episode_id=args.episode_id,
-        target_seconds=args.target_seconds,
-        language=args.language,
+        target_seconds=args.target_seconds or (cal_entry or {}).get("target_seconds"),
+        language=args.language or (cal_entry or {}).get("language"),
         use_stub=args.stub,
         stop_after=args.stop_after,
         force=args.force,

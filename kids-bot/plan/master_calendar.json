@@ -1,0 +1,1961 @@
+{
+  "calendar_version": 1,
+  "channel": "Sunny Sprouts",
+  "generated": "2026-12-04",
+  "start": "2026-12-07",
+  "end": "2027-02-04",
+  "videos": 60,
+  "rules": {
+    "max_videos_per_day": 1,
+    "review_mode": "approve (first 20 uploads)",
+    "made_for_kids": true,
+    "language_override": "CLI --language beats the calendar value"
+  },
+  "monetization_targets": {
+    "note": "Calendar cannot guarantee monetisation. Targets are YouTube's published rules.",
+    "before_2027_02_01": "1,000 subs + 4,000 public watch hours (12 months) [or 10M Shorts views/90d]",
+    "from_2027_02_01": "1,000 subs + 8,000 public watch hours (365 days) [or 20M Shorts views/90d]",
+    "early_tier": "500 subs gives fan-funding features only, not ad revenue",
+    "action": "Accept updated YPP terms in Studio by 2027-01-31"
+  },
+  "checkpoints": [
+    {
+      "day": 7,
+      "date": "2026-12-13",
+      "do": [
+        "Look at impressions CTR and average % viewed per video in YouTube Studio",
+        "Fix any thumbnail with CTR below ~4%",
+        "Confirm Made for Kids is set on every upload"
+      ]
+    },
+    {
+      "day": 14,
+      "date": "2026-12-20",
+      "do": [
+        "Rank the 7 weekday series by average view duration",
+        "Plan to repeat the top 2 series with fresh themes",
+        "Check no video was flagged as repetitive or limited ads"
+      ]
+    },
+    {
+      "day": 30,
+      "date": "2027-01-05",
+      "do": [
+        "Compare weekday 18:00 vs weekend 10:00 slots and move the weaker slot",
+        "Note subscribers and public watch hours vs thresholds",
+        "Drop the weakest category from the rotation"
+      ]
+    },
+    {
+      "day": 55,
+      "date": "2027-01-30",
+      "do": [
+        "Accept the updated YPP terms in YouTube Studio (deadline 31 Jan 2027)",
+        "Record subscribers and watch hours before the 1 Feb threshold change"
+      ]
+    },
+    {
+      "day": 60,
+      "date": "2027-02-04",
+      "do": [
+        "Review all 60 videos; keep winners, rebuild losers",
+        "Generate the next 60-day calendar from what worked"
+      ]
+    }
+  ],
+  "days": [
+    {
+      "day": 1,
+      "date": "2026-12-07",
+      "weekday": "Monday",
+      "post_time": "18:00",
+      "timezone": "Asia/Kolkata",
+      "language": "hinglish",
+      "target_seconds": 90,
+      "topic": {
+        "id": "cal_01_stretch_like_a_bunny",
+        "category": "routines",
+        "title_hint": "Stretch Like a Bunny",
+        "theme": "waking up and stretching arms and toes like a sleepy bunny",
+        "learning_goal": "calm morning stretching routine",
+        "keywords": [
+          "morning",
+          "stretch",
+          "wake up"
+        ]
+      },
+      "palette": "sunny_meadow",
+      "melody_mode": "bounce_c",
+      "cast": [
+        "pip_bunny",
+        "milo_bear"
+      ],
+      "series": "Monday Routines",
+      "phase": "Foundation: build a library and teach the algorithm what the channel is",
+      "purpose": "routine habit / parent-search topic",
+      "festival_check": false
+    },
+    {
+      "day": 2,
+      "date": "2026-12-08",
+      "weekday": "Tuesday",
+      "post_time": "18:00",
+      "timezone": "Asia/Kolkata",
+      "language": "english",
+      "target_seconds": 90,
+      "topic": {
+        "id": "cal_02_three_little_ducklings",
+        "category": "numbers",
+        "title_hint": "Three Little Ducklings",
+        "theme": "counting one to three little ducklings by the pond",
+        "learning_goal": "counting 1 to 3",
+        "keywords": [
+          "counting",
+          "three",
+          "ducks"
+        ]
+      },
+      "palette": "peach_morning",
+      "melody_mode": "skip_f",
+      "cast": [
+        "milo_bear",
+        "tara_bird",
+        "pip_bunny"
+      ],
+      "series": "Tuesday Numbers",
+      "phase": "Foundation: build a library and teach the algorithm what the channel is",
+      "purpose": "high replay value (counting)",
+      "festival_check": false
+    },
+    {
+      "day": 3,
+      "date": "2026-12-09",
+      "weekday": "Wednesday",
+      "post_time": "18:00",
+      "timezone": "Asia/Kolkata",
+      "language": "english",
+      "target_seconds": 90,
+      "topic": {
+        "id": "cal_03_a_b_c_apple_basket",
+        "category": "abc",
+        "title_hint": "A B C Apple Basket",
+        "theme": "singing the sounds of A, B and C with an apple, a bear and a cat",
+        "learning_goal": "letter sounds A B C",
+        "keywords": [
+          "abc",
+          "phonics",
+          "a b c"
+        ]
+      },
+      "palette": "mint_lagoon",
+      "melody_mode": "bell_g",
+      "cast": [
+        "tara_bird",
+        "pip_bunny"
+      ],
+      "series": "Wednesday Abc",
+      "phase": "Foundation: build a library and teach the algorithm what the channel is",
+      "purpose": "parent-search topic (phonics)",
+      "festival_check": false
+    },
+    {
+      "day": 4,
+      "date": "2026-12-10",
+      "weekday": "Thursday",
+      "post_time": "18:00",
+      "timezone": "Asia/Kolkata",
+      "language": "english",
+      "target_seconds": 90,
+      "topic": {
+        "id": "cal_04_red_red_strawberry",
+        "category": "colours",
+        "title_hint": "Red Red Strawberry",
+        "theme": "spotting red strawberries, apples and ladybirds",
+        "learning_goal": "recognising red",
+        "keywords": [
+          "colours",
+          "red",
+          "fruit"
+        ]
+      },
+      "palette": "lavender_cloud",
+      "melody_mode": "waltz_c",
+      "cast": [
+        "pip_bunny",
+        "milo_bear",
+        "tara_bird"
+      ],
+      "series": "Thursday Colours",
+      "phase": "Foundation: build a library and teach the algorithm what the channel is",
+      "purpose": "visual + replayable (colours)",
+      "festival_check": false
+    },
+    {
+      "day": 5,
+      "date": "2026-12-11",
+      "weekday": "Friday",
+      "post_time": "18:00",
+      "timezone": "Asia/Kolkata",
+      "language": "english",
+      "target_seconds": 90,
+      "topic": {
+        "id": "cal_05_sleepy_farm_friends",
+        "category": "animals",
+        "title_hint": "Sleepy Farm Friends",
+        "theme": "saying goodnight to gentle farm animals",
+        "learning_goal": "farm animal names and sounds",
+        "keywords": [
+          "animals",
+          "farm",
+          "sounds"
+        ]
+      },
+      "palette": "buttercup_park",
+      "melody_mode": "marimba_d",
+      "cast": [
+        "pip_bunny",
+        "milo_bear"
+      ],
+      "series": "Friday Animals",
+      "phase": "Foundation: build a library and teach the algorithm what the channel is",
+      "purpose": "broad appeal (animals)",
+      "festival_check": false
+    },
+    {
+      "day": 6,
+      "date": "2026-12-12",
+      "weekday": "Saturday",
+      "post_time": "10:00",
+      "timezone": "Asia/Kolkata",
+      "language": "english",
+      "target_seconds": 150,
+      "topic": {
+        "id": "cal_06_breathe_like_a_balloon",
+        "category": "manners",
+        "title_hint": "Breathe Like a Balloon",
+        "theme": "naming happy and calm feelings and taking slow belly breaths",
+        "learning_goal": "feelings and calm breathing",
+        "keywords": [
+          "feelings",
+          "calm",
+          "breathe"
+        ]
+      },
+      "palette": "sunny_meadow",
+      "melody_mode": "bounce_c",
+      "cast": [
+        "milo_bear",
+        "tara_bird",
+        "pip_bunny"
+      ],
+      "series": "Saturday Manners",
+      "phase": "Foundation: build a library and teach the algorithm what the channel is",
+      "purpose": "weekend long special (150s)",
+      "festival_check": false
+    },
+    {
+      "day": 7,
+      "date": "2026-12-13",
+      "weekday": "Sunday",
+      "post_time": "10:00",
+      "timezone": "Asia/Kolkata",
+      "language": "hinglish",
+      "target_seconds": 150,
+      "topic": {
+        "id": "cal_07_sleepy_little_cloud",
+        "category": "bedtime",
+        "title_hint": "Sleepy Little Cloud",
+        "theme": "getting cosy for bedtime under a gentle moon",
+        "learning_goal": "calm bedtime wind-down",
+        "keywords": [
+          "sleep",
+          "moon",
+          "bedtime"
+        ]
+      },
+      "palette": "peach_morning",
+      "melody_mode": "waltz_c",
+      "cast": [
+        "tara_bird",
+        "pip_bunny"
+      ],
+      "series": "Sunday Bedtime",
+      "phase": "Foundation: build a library and teach the algorithm what the channel is",
+      "purpose": "calm / sleep playlist watch-time",
+      "festival_check": false
+    },
+    {
+      "day": 8,
+      "date": "2026-12-14",
+      "weekday": "Monday",
+      "post_time": "18:00",
+      "timezone": "Asia/Kolkata",
+      "language": "hinglish",
+      "target_seconds": 90,
+      "topic": {
+        "id": "cal_08_splashy_hand_wash",
+        "category": "routines",
+        "title_hint": "Splashy Hand Wash",
+        "theme": "washing hands with soap bubbles before snack time",
+        "learning_goal": "washing hands for a count of ten",
+        "keywords": [
+          "hands",
+          "soap",
+          "wash"
+        ]
+      },
+      "palette": "mint_lagoon",
+      "melody_mode": "bell_g",
+      "cast": [
+        "pip_bunny",
+        "milo_bear",
+        "tara_bird"
+      ],
+      "series": "Monday Routines",
+      "phase": "Foundation: build a library and teach the algorithm what the channel is",
+      "purpose": "routine habit / parent-search topic",
+      "festival_check": false
+    },
+    {
+      "day": 9,
+      "date": "2026-12-15",
+      "weekday": "Tuesday",
+      "post_time": "18:00",
+      "timezone": "Asia/Kolkata",
+      "language": "english",
+      "target_seconds": 90,
+      "topic": {
+        "id": "cal_09_four_fluffy_clouds",
+        "category": "numbers",
+        "title_hint": "Four Fluffy Clouds",
+        "theme": "counting one to four fluffy clouds drifting by",
+        "learning_goal": "counting 1 to 4",
+        "keywords": [
+          "counting",
+          "four",
+          "clouds"
+        ]
+      },
+      "palette": "lavender_cloud",
+      "melody_mode": "waltz_c",
+      "cast": [
+        "pip_bunny",
+        "milo_bear"
+      ],
+      "series": "Tuesday Numbers",
+      "phase": "Foundation: build a library and teach the algorithm what the channel is",
+      "purpose": "high replay value (counting)",
+      "festival_check": false
+    },
+    {
+      "day": 10,
+      "date": "2026-12-16",
+      "weekday": "Wednesday",
+      "post_time": "18:00",
+      "timezone": "Asia/Kolkata",
+      "language": "english",
+      "target_seconds": 90,
+      "topic": {
+        "id": "cal_10_d_e_f_friends",
+        "category": "abc",
+        "title_hint": "D E F Friends",
+        "theme": "playing with the sounds of D, E and F",
+        "learning_goal": "letter sounds D E F",
+        "keywords": [
+          "abc",
+          "phonics",
+          "d e f"
+        ]
+      },
+      "palette": "buttercup_park",
+      "melody_mode": "marimba_d",
+      "cast": [
+        "milo_bear",
+        "tara_bird",
+        "pip_bunny"
+      ],
+      "series": "Wednesday Abc",
+      "phase": "Foundation: build a library and teach the algorithm what the channel is",
+      "purpose": "parent-search topic (phonics)",
+      "festival_check": false
+    },
+    {
+      "day": 11,
+      "date": "2026-12-17",
+      "weekday": "Thursday",
+      "post_time": "18:00",
+      "timezone": "Asia/Kolkata",
+      "language": "english",
+      "target_seconds": 90,
+      "topic": {
+        "id": "cal_11_blue_sky_and_blue_sea",
+        "category": "colours",
+        "title_hint": "Blue Sky and Blue Sea",
+        "theme": "finding blue skies, blue waves and blue bubbles",
+        "learning_goal": "recognising blue",
+        "keywords": [
+          "colours",
+          "blue",
+          "sky"
+        ]
+      },
+      "palette": "sunny_meadow",
+      "melody_mode": "bounce_c",
+      "cast": [
+        "tara_bird",
+        "pip_bunny"
+      ],
+      "series": "Thursday Colours",
+      "phase": "Foundation: build a library and teach the algorithm what the channel is",
+      "purpose": "visual + replayable (colours)",
+      "festival_check": false
+    },
+    {
+      "day": 12,
+      "date": "2026-12-18",
+      "weekday": "Friday",
+      "post_time": "18:00",
+      "timezone": "Asia/Kolkata",
+      "language": "english",
+      "target_seconds": 90,
+      "topic": {
+        "id": "cal_12_puddle_duckling_walk",
+        "category": "animals",
+        "title_hint": "Puddle Duckling Walk",
+        "theme": "watching ducklings waddle and splash in puddles",
+        "learning_goal": "water animals",
+        "keywords": [
+          "animals",
+          "duck",
+          "pond"
+        ]
+      },
+      "palette": "peach_morning",
+      "melody_mode": "skip_f",
+      "cast": [
+        "pip_bunny",
+        "milo_bear",
+        "tara_bird"
+      ],
+      "series": "Friday Animals",
+      "phase": "Foundation: build a library and teach the algorithm what the channel is",
+      "purpose": "broad appeal (animals)",
+      "festival_check": false
+    },
+    {
+      "day": 13,
+      "date": "2026-12-19",
+      "weekday": "Saturday",
+      "post_time": "10:00",
+      "timezone": "Asia/Kolkata",
+      "language": "english",
+      "target_seconds": 150,
+      "topic": {
+        "id": "cal_13_pass_the_wooden_train",
+        "category": "manners",
+        "title_hint": "Pass the Wooden Train",
+        "theme": "sharing toys and taking turns with friends",
+        "learning_goal": "sharing and turns",
+        "keywords": [
+          "sharing",
+          "turns",
+          "friends"
+        ]
+      },
+      "palette": "mint_lagoon",
+      "melody_mode": "bell_g",
+      "cast": [
+        "pip_bunny",
+        "milo_bear"
+      ],
+      "series": "Saturday Manners",
+      "phase": "Foundation: build a library and teach the algorithm what the channel is",
+      "purpose": "weekend long special (150s)",
+      "festival_check": false
+    },
+    {
+      "day": 14,
+      "date": "2026-12-20",
+      "weekday": "Sunday",
+      "post_time": "10:00",
+      "timezone": "Asia/Kolkata",
+      "language": "hinglish",
+      "target_seconds": 150,
+      "topic": {
+        "id": "cal_14_longest_night_stars",
+        "category": "bedtime",
+        "title_hint": "Longest Night Stars",
+        "theme": "watching soft stars on the longest night of winter",
+        "learning_goal": "gentle night time calm",
+        "keywords": [
+          "winter",
+          "stars",
+          "night"
+        ]
+      },
+      "palette": "lavender_cloud",
+      "melody_mode": "bell_g",
+      "cast": [
+        "milo_bear",
+        "tara_bird",
+        "pip_bunny"
+      ],
+      "series": "Sunday Bedtime",
+      "phase": "Foundation: build a library and teach the algorithm what the channel is",
+      "purpose": "calm / sleep playlist watch-time",
+      "festival_check": false
+    },
+    {
+      "day": 15,
+      "date": "2026-12-21",
+      "weekday": "Monday",
+      "post_time": "18:00",
+      "timezone": "Asia/Kolkata",
+      "language": "hinglish",
+      "target_seconds": 90,
+      "topic": {
+        "id": "cal_15_pajama_parade",
+        "category": "routines",
+        "title_hint": "Pajama Parade",
+        "theme": "putting on cosy pajamas and fluffy slippers",
+        "learning_goal": "getting dressed for bed by myself",
+        "keywords": [
+          "pajamas",
+          "slippers",
+          "bedtime"
+        ]
+      },
+      "palette": "buttercup_park",
+      "melody_mode": "marimba_d",
+      "cast": [
+        "tara_bird",
+        "pip_bunny"
+      ],
+      "series": "Monday Routines",
+      "phase": "Consistency: daily rhythm; double down on the best weekday series",
+      "purpose": "routine habit / parent-search topic",
+      "festival_check": false
+    },
+    {
+      "day": 16,
+      "date": "2026-12-22",
+      "weekday": "Tuesday",
+      "post_time": "18:00",
+      "timezone": "Asia/Kolkata",
+      "language": "english",
+      "target_seconds": 90,
+      "topic": {
+        "id": "cal_16_five_garden_hops",
+        "category": "numbers",
+        "title_hint": "Five Garden Hops",
+        "theme": "counting one to five gentle hops and claps",
+        "learning_goal": "counting 1 to 5 with movement",
+        "keywords": [
+          "counting",
+          "five",
+          "hops"
+        ]
+      },
+      "palette": "sunny_meadow",
+      "melody_mode": "bounce_c",
+      "cast": [
+        "pip_bunny",
+        "milo_bear",
+        "tara_bird"
+      ],
+      "series": "Tuesday Numbers",
+      "phase": "Consistency: daily rhythm; double down on the best weekday series",
+      "purpose": "high replay value (counting)",
+      "festival_check": false
+    },
+    {
+      "day": 17,
+      "date": "2026-12-23",
+      "weekday": "Wednesday",
+      "post_time": "18:00",
+      "timezone": "Asia/Kolkata",
+      "language": "english",
+      "target_seconds": 90,
+      "topic": {
+        "id": "cal_17_g_h_i_garden",
+        "category": "abc",
+        "title_hint": "G H I Garden",
+        "theme": "finding G, H and I sounds in the garden",
+        "learning_goal": "letter sounds G H I",
+        "keywords": [
+          "abc",
+          "phonics",
+          "g h i"
+        ]
+      },
+      "palette": "peach_morning",
+      "melody_mode": "skip_f",
+      "cast": [
+        "pip_bunny",
+        "milo_bear"
+      ],
+      "series": "Wednesday Abc",
+      "phase": "Consistency: daily rhythm; double down on the best weekday series",
+      "purpose": "parent-search topic (phonics)",
+      "festival_check": false
+    },
+    {
+      "day": 18,
+      "date": "2026-12-24",
+      "weekday": "Thursday",
+      "post_time": "18:00",
+      "timezone": "Asia/Kolkata",
+      "language": "english",
+      "target_seconds": 90,
+      "topic": {
+        "id": "cal_18_sunshine_yellow",
+        "category": "colours",
+        "title_hint": "Sunshine Yellow",
+        "theme": "finding yellow bananas, ducklings and sunflowers",
+        "learning_goal": "recognising yellow",
+        "keywords": [
+          "colours",
+          "yellow",
+          "sun"
+        ]
+      },
+      "palette": "mint_lagoon",
+      "melody_mode": "bell_g",
+      "cast": [
+        "milo_bear",
+        "tara_bird",
+        "pip_bunny"
+      ],
+      "series": "Thursday Colours",
+      "phase": "Consistency: daily rhythm; double down on the best weekday series",
+      "purpose": "visual + replayable (colours)",
+      "festival_check": false
+    },
+    {
+      "day": 19,
+      "date": "2026-12-25",
+      "weekday": "Friday",
+      "post_time": "18:00",
+      "timezone": "Asia/Kolkata",
+      "language": "hinglish",
+      "target_seconds": 90,
+      "topic": {
+        "id": "cal_19_gifts_of_kindness",
+        "category": "manners",
+        "title_hint": "Gifts of Kindness",
+        "theme": "giving a small handmade gift and a warm hug to a friend in winter",
+        "learning_goal": "kindness and giving",
+        "keywords": [
+          "winter",
+          "kindness",
+          "gift",
+          "holiday"
+        ]
+      },
+      "palette": "lavender_cloud",
+      "melody_mode": "waltz_c",
+      "cast": [
+        "tara_bird",
+        "pip_bunny"
+      ],
+      "series": "Friday Manners",
+      "phase": "Consistency: daily rhythm; double down on the best weekday series",
+      "purpose": "broad appeal (animals)",
+      "festival_check": true
+    },
+    {
+      "day": 20,
+      "date": "2026-12-26",
+      "weekday": "Saturday",
+      "post_time": "10:00",
+      "timezone": "Asia/Kolkata",
+      "language": "english",
+      "target_seconds": 150,
+      "topic": {
+        "id": "cal_20_two_magic_kind_words",
+        "category": "manners",
+        "title_hint": "Two Magic Kind Words",
+        "theme": "saying please and thank you at snack time",
+        "learning_goal": "polite words",
+        "keywords": [
+          "manners",
+          "please",
+          "thank you"
+        ]
+      },
+      "palette": "buttercup_park",
+      "melody_mode": "marimba_d",
+      "cast": [
+        "pip_bunny",
+        "milo_bear",
+        "tara_bird"
+      ],
+      "series": "Saturday Manners",
+      "phase": "Consistency: daily rhythm; double down on the best weekday series",
+      "purpose": "weekend long special (150s)",
+      "festival_check": false
+    },
+    {
+      "day": 21,
+      "date": "2026-12-27",
+      "weekday": "Sunday",
+      "post_time": "10:00",
+      "timezone": "Asia/Kolkata",
+      "language": "hinglish",
+      "target_seconds": 150,
+      "topic": {
+        "id": "cal_21_goodnight_garden_friends",
+        "category": "bedtime",
+        "title_hint": "Goodnight Garden Friends",
+        "theme": "saying goodnight to every garden friend",
+        "learning_goal": "goodnight routine",
+        "keywords": [
+          "goodnight",
+          "garden",
+          "sleep"
+        ]
+      },
+      "palette": "sunny_meadow",
+      "melody_mode": "waltz_c",
+      "cast": [
+        "pip_bunny",
+        "milo_bear"
+      ],
+      "series": "Sunday Bedtime",
+      "phase": "Consistency: daily rhythm; double down on the best weekday series",
+      "purpose": "calm / sleep playlist watch-time",
+      "festival_check": false
+    },
+    {
+      "day": 22,
+      "date": "2026-12-28",
+      "weekday": "Monday",
+      "post_time": "18:00",
+      "timezone": "Asia/Kolkata",
+      "language": "hinglish",
+      "target_seconds": 90,
+      "topic": {
+        "id": "cal_22_breakfast_spoon_song",
+        "category": "routines",
+        "title_hint": "Breakfast Spoon Song",
+        "theme": "eating breakfast with a spoon and trying one new food",
+        "learning_goal": "trying new foods and using a spoon",
+        "keywords": [
+          "breakfast",
+          "spoon",
+          "food"
+        ]
+      },
+      "palette": "peach_morning",
+      "melody_mode": "skip_f",
+      "cast": [
+        "milo_bear",
+        "tara_bird",
+        "pip_bunny"
+      ],
+      "series": "Monday Routines",
+      "phase": "Consistency: daily rhythm; double down on the best weekday series",
+      "purpose": "routine habit / parent-search topic",
+      "festival_check": false
+    },
+    {
+      "day": 23,
+      "date": "2026-12-29",
+      "weekday": "Tuesday",
+      "post_time": "18:00",
+      "timezone": "Asia/Kolkata",
+      "language": "english",
+      "target_seconds": 90,
+      "topic": {
+        "id": "cal_23_six_sunny_sunflowers",
+        "category": "numbers",
+        "title_hint": "Six Sunny Sunflowers",
+        "theme": "counting one to six tall sunflowers",
+        "learning_goal": "counting 1 to 6",
+        "keywords": [
+          "counting",
+          "six",
+          "flowers"
+        ]
+      },
+      "palette": "mint_lagoon",
+      "melody_mode": "bell_g",
+      "cast": [
+        "tara_bird",
+        "pip_bunny"
+      ],
+      "series": "Tuesday Numbers",
+      "phase": "Consistency: daily rhythm; double down on the best weekday series",
+      "purpose": "high replay value (counting)",
+      "festival_check": false
+    },
+    {
+      "day": 24,
+      "date": "2026-12-30",
+      "weekday": "Wednesday",
+      "post_time": "18:00",
+      "timezone": "Asia/Kolkata",
+      "language": "english",
+      "target_seconds": 90,
+      "topic": {
+        "id": "cal_24_j_k_l_jumping_song",
+        "category": "abc",
+        "title_hint": "J K L Jumping Song",
+        "theme": "jumping to the sounds of J, K and L",
+        "learning_goal": "letter sounds J K L",
+        "keywords": [
+          "abc",
+          "phonics",
+          "j k l"
+        ]
+      },
+      "palette": "lavender_cloud",
+      "melody_mode": "waltz_c",
+      "cast": [
+        "pip_bunny",
+        "milo_bear",
+        "tara_bird"
+      ],
+      "series": "Wednesday Abc",
+      "phase": "Consistency: daily rhythm; double down on the best weekday series",
+      "purpose": "parent-search topic (phonics)",
+      "festival_check": false
+    },
+    {
+      "day": 25,
+      "date": "2026-12-31",
+      "weekday": "Thursday",
+      "post_time": "18:00",
+      "timezone": "Asia/Kolkata",
+      "language": "english",
+      "target_seconds": 90,
+      "topic": {
+        "id": "cal_25_green_leaf_walk",
+        "category": "colours",
+        "title_hint": "Green Leaf Walk",
+        "theme": "walking through green grass, leaves and frogs",
+        "learning_goal": "recognising green",
+        "keywords": [
+          "colours",
+          "green",
+          "leaf"
+        ]
+      },
+      "palette": "buttercup_park",
+      "melody_mode": "marimba_d",
+      "cast": [
+        "pip_bunny",
+        "milo_bear"
+      ],
+      "series": "Thursday Colours",
+      "phase": "Consistency: daily rhythm; double down on the best weekday series",
+      "purpose": "visual + replayable (colours)",
+      "festival_check": false
+    },
+    {
+      "day": 26,
+      "date": "2027-01-01",
+      "weekday": "Friday",
+      "post_time": "18:00",
+      "timezone": "Asia/Kolkata",
+      "language": "english",
+      "target_seconds": 90,
+      "topic": {
+        "id": "cal_26_new_year_little_wishes",
+        "category": "emotions",
+        "title_hint": "New Year Little Wishes",
+        "theme": "making one gentle wish for the new year and trying one new thing",
+        "learning_goal": "new beginnings and trying",
+        "keywords": [
+          "new year",
+          "wish",
+          "try new"
+        ]
+      },
+      "palette": "sunny_meadow",
+      "melody_mode": "bounce_c",
+      "cast": [
+        "milo_bear",
+        "tara_bird",
+        "pip_bunny"
+      ],
+      "series": "Friday Emotions",
+      "phase": "Consistency: daily rhythm; double down on the best weekday series",
+      "purpose": "broad appeal (animals)",
+      "festival_check": true
+    },
+    {
+      "day": 27,
+      "date": "2027-01-02",
+      "weekday": "Saturday",
+      "post_time": "10:00",
+      "timezone": "Asia/Kolkata",
+      "language": "english",
+      "target_seconds": 150,
+      "topic": {
+        "id": "cal_27_try_again_little_sprout",
+        "category": "manners",
+        "title_hint": "Try Again Little Sprout",
+        "theme": "trying something new gently even when you wobble",
+        "learning_goal": "patience and confidence",
+        "keywords": [
+          "try again",
+          "brave",
+          "kind"
+        ]
+      },
+      "palette": "peach_morning",
+      "melody_mode": "skip_f",
+      "cast": [
+        "tara_bird",
+        "pip_bunny"
+      ],
+      "series": "Saturday Manners",
+      "phase": "Consistency: daily rhythm; double down on the best weekday series",
+      "purpose": "weekend long special (150s)",
+      "festival_check": false
+    },
+    {
+      "day": 28,
+      "date": "2027-01-03",
+      "weekday": "Sunday",
+      "post_time": "10:00",
+      "timezone": "Asia/Kolkata",
+      "language": "hinglish",
+      "target_seconds": 150,
+      "topic": {
+        "id": "cal_28_cosy_blanket_song",
+        "category": "bedtime",
+        "title_hint": "Cosy Blanket Song",
+        "theme": "snuggling under a soft blanket on a cold night",
+        "learning_goal": "winter bedtime comfort",
+        "keywords": [
+          "blanket",
+          "winter",
+          "cosy"
+        ]
+      },
+      "palette": "mint_lagoon",
+      "melody_mode": "bell_g",
+      "cast": [
+        "pip_bunny",
+        "milo_bear",
+        "tara_bird"
+      ],
+      "series": "Sunday Bedtime",
+      "phase": "Consistency: daily rhythm; double down on the best weekday series",
+      "purpose": "calm / sleep playlist watch-time",
+      "festival_check": false
+    },
+    {
+      "day": 29,
+      "date": "2027-01-04",
+      "weekday": "Monday",
+      "post_time": "18:00",
+      "timezone": "Asia/Kolkata",
+      "language": "hinglish",
+      "target_seconds": 90,
+      "topic": {
+        "id": "cal_29_shoes_on_hop_hop",
+        "category": "routines",
+        "title_hint": "Shoes On Hop Hop",
+        "theme": "putting on shoes and getting ready to go outside",
+        "learning_goal": "dressing for outdoor play",
+        "keywords": [
+          "shoes",
+          "outside",
+          "ready"
+        ]
+      },
+      "palette": "lavender_cloud",
+      "melody_mode": "waltz_c",
+      "cast": [
+        "pip_bunny",
+        "milo_bear"
+      ],
+      "series": "Monday Routines",
+      "phase": "Consistency: daily rhythm; double down on the best weekday series",
+      "purpose": "routine habit / parent-search topic",
+      "festival_check": false
+    },
+    {
+      "day": 30,
+      "date": "2027-01-05",
+      "weekday": "Tuesday",
+      "post_time": "18:00",
+      "timezone": "Asia/Kolkata",
+      "language": "english",
+      "target_seconds": 90,
+      "topic": {
+        "id": "cal_30_seven_rolling_wheels",
+        "category": "numbers",
+        "title_hint": "Seven Rolling Wheels",
+        "theme": "counting one to seven wooden toy wheels rolling",
+        "learning_goal": "counting 1 to 7",
+        "keywords": [
+          "counting",
+          "seven",
+          "wheels"
+        ]
+      },
+      "palette": "buttercup_park",
+      "melody_mode": "marimba_d",
+      "cast": [
+        "milo_bear",
+        "tara_bird",
+        "pip_bunny"
+      ],
+      "series": "Tuesday Numbers",
+      "phase": "Consistency: daily rhythm; double down on the best weekday series",
+      "purpose": "high replay value (counting)",
+      "festival_check": false
+    },
+    {
+      "day": 31,
+      "date": "2027-01-06",
+      "weekday": "Wednesday",
+      "post_time": "18:00",
+      "timezone": "Asia/Kolkata",
+      "language": "english",
+      "target_seconds": 90,
+      "topic": {
+        "id": "cal_31_m_n_o_moon_song",
+        "category": "abc",
+        "title_hint": "M N O Moon Song",
+        "theme": "humming the sounds of M, N and O",
+        "learning_goal": "letter sounds M N O",
+        "keywords": [
+          "abc",
+          "phonics",
+          "m n o"
+        ]
+      },
+      "palette": "sunny_meadow",
+      "melody_mode": "bounce_c",
+      "cast": [
+        "tara_bird",
+        "pip_bunny"
+      ],
+      "series": "Wednesday Abc",
+      "phase": "Consistency: daily rhythm; double down on the best weekday series",
+      "purpose": "parent-search topic (phonics)",
+      "festival_check": false
+    },
+    {
+      "day": 32,
+      "date": "2027-01-07",
+      "weekday": "Thursday",
+      "post_time": "18:00",
+      "timezone": "Asia/Kolkata",
+      "language": "english",
+      "target_seconds": 90,
+      "topic": {
+        "id": "cal_32_round_round_circles",
+        "category": "colours",
+        "title_hint": "Round Round Circles",
+        "theme": "finding circles in wheels, plates and the moon",
+        "learning_goal": "recognising circles",
+        "keywords": [
+          "shapes",
+          "circle",
+          "round"
+        ]
+      },
+      "palette": "peach_morning",
+      "melody_mode": "skip_f",
+      "cast": [
+        "pip_bunny",
+        "milo_bear",
+        "tara_bird"
+      ],
+      "series": "Thursday Colours",
+      "phase": "Consistency: daily rhythm; double down on the best weekday series",
+      "purpose": "visual + replayable (colours)",
+      "festival_check": false
+    },
+    {
+      "day": 33,
+      "date": "2027-01-08",
+      "weekday": "Friday",
+      "post_time": "18:00",
+      "timezone": "Asia/Kolkata",
+      "language": "english",
+      "target_seconds": 90,
+      "topic": {
+        "id": "cal_33_bunny_hop_hop",
+        "category": "animals",
+        "title_hint": "Bunny Hop Hop",
+        "theme": "hopping gently like a bunny through clover",
+        "learning_goal": "hopping and animal names",
+        "keywords": [
+          "animals",
+          "bunny",
+          "hop"
+        ]
+      },
+      "palette": "mint_lagoon",
+      "melody_mode": "bell_g",
+      "cast": [
+        "pip_bunny",
+        "milo_bear"
+      ],
+      "series": "Friday Animals",
+      "phase": "Consistency: daily rhythm; double down on the best weekday series",
+      "purpose": "broad appeal (animals)",
+      "festival_check": false
+    },
+    {
+      "day": 34,
+      "date": "2027-01-09",
+      "weekday": "Saturday",
+      "post_time": "10:00",
+      "timezone": "Asia/Kolkata",
+      "language": "english",
+      "target_seconds": 150,
+      "topic": {
+        "id": "cal_34_kind_hands_song",
+        "category": "manners",
+        "title_hint": "Kind Hands Song",
+        "theme": "using kind hands to pat, help and hug",
+        "learning_goal": "gentle kind hands",
+        "keywords": [
+          "kind",
+          "hands",
+          "gentle"
+        ]
+      },
+      "palette": "lavender_cloud",
+      "melody_mode": "waltz_c",
+      "cast": [
+        "milo_bear",
+        "tara_bird",
+        "pip_bunny"
+      ],
+      "series": "Saturday Manners",
+      "phase": "Consistency: daily rhythm; double down on the best weekday series",
+      "purpose": "weekend long special (150s)",
+      "festival_check": false
+    },
+    {
+      "day": 35,
+      "date": "2027-01-10",
+      "weekday": "Sunday",
+      "post_time": "10:00",
+      "timezone": "Asia/Kolkata",
+      "language": "hinglish",
+      "target_seconds": 150,
+      "topic": {
+        "id": "cal_35_quiet_rain_lullaby",
+        "category": "bedtime",
+        "title_hint": "Quiet Rain Lullaby",
+        "theme": "listening to quiet rain from a warm bed",
+        "learning_goal": "relaxing with gentle sounds",
+        "keywords": [
+          "rain",
+          "lullaby",
+          "sleep"
+        ]
+      },
+      "palette": "buttercup_park",
+      "melody_mode": "waltz_c",
+      "cast": [
+        "tara_bird",
+        "pip_bunny"
+      ],
+      "series": "Sunday Bedtime",
+      "phase": "Consistency: daily rhythm; double down on the best weekday series",
+      "purpose": "calm / sleep playlist watch-time",
+      "festival_check": false
+    },
+    {
+      "day": 36,
+      "date": "2027-01-11",
+      "weekday": "Monday",
+      "post_time": "18:00",
+      "timezone": "Asia/Kolkata",
+      "language": "hinglish",
+      "target_seconds": 90,
+      "topic": {
+        "id": "cal_36_warm_woolly_morning",
+        "category": "routines",
+        "title_hint": "Warm Woolly Morning",
+        "theme": "wearing a sweater, hat and mittens on a chilly morning",
+        "learning_goal": "dressing warmly in winter",
+        "keywords": [
+          "winter",
+          "sweater",
+          "mittens"
+        ]
+      },
+      "palette": "sunny_meadow",
+      "melody_mode": "bounce_c",
+      "cast": [
+        "pip_bunny",
+        "milo_bear",
+        "tara_bird"
+      ],
+      "series": "Monday Routines",
+      "phase": "Compounding: repeat winners with fresh themes; push watch-time per viewer",
+      "purpose": "routine habit / parent-search topic",
+      "festival_check": false
+    },
+    {
+      "day": 37,
+      "date": "2027-01-12",
+      "weekday": "Tuesday",
+      "post_time": "18:00",
+      "timezone": "Asia/Kolkata",
+      "language": "english",
+      "target_seconds": 90,
+      "topic": {
+        "id": "cal_37_eight_bouncy_balls",
+        "category": "numbers",
+        "title_hint": "Eight Bouncy Balls",
+        "theme": "counting one to eight soft bouncy balls",
+        "learning_goal": "counting 1 to 8",
+        "keywords": [
+          "counting",
+          "eight",
+          "balls"
+        ]
+      },
+      "palette": "peach_morning",
+      "melody_mode": "skip_f",
+      "cast": [
+        "pip_bunny",
+        "milo_bear"
+      ],
+      "series": "Tuesday Numbers",
+      "phase": "Compounding: repeat winners with fresh themes; push watch-time per viewer",
+      "purpose": "high replay value (counting)",
+      "festival_check": false
+    },
+    {
+      "day": 38,
+      "date": "2027-01-13",
+      "weekday": "Wednesday",
+      "post_time": "18:00",
+      "timezone": "Asia/Kolkata",
+      "language": "hinglish",
+      "target_seconds": 90,
+      "topic": {
+        "id": "cal_38_warm_lohri_evening",
+        "category": "routines",
+        "title_hint": "Warm Lohri Evening",
+        "theme": "gathering with family on a cosy winter evening",
+        "learning_goal": "winter family time",
+        "keywords": [
+          "lohri",
+          "winter",
+          "family"
+        ]
+      },
+      "palette": "mint_lagoon",
+      "melody_mode": "bell_g",
+      "cast": [
+        "milo_bear",
+        "tara_bird",
+        "pip_bunny"
+      ],
+      "series": "Wednesday Routines",
+      "phase": "Compounding: repeat winners with fresh themes; push watch-time per viewer",
+      "purpose": "parent-search topic (phonics)",
+      "festival_check": true
+    },
+    {
+      "day": 39,
+      "date": "2027-01-14",
+      "weekday": "Thursday",
+      "post_time": "18:00",
+      "timezone": "Asia/Kolkata",
+      "language": "hinglish",
+      "target_seconds": 90,
+      "topic": {
+        "id": "cal_39_kites_in_the_sky",
+        "category": "colours",
+        "title_hint": "Kites in the Sky",
+        "theme": "flying paper kites in bright colours on Makar Sankranti",
+        "learning_goal": "colour names and a kite festival",
+        "keywords": [
+          "kite",
+          "uttarayan",
+          "sankranti",
+          "colours"
+        ]
+      },
+      "palette": "lavender_cloud",
+      "melody_mode": "waltz_c",
+      "cast": [
+        "tara_bird",
+        "pip_bunny"
+      ],
+      "series": "Thursday Colours",
+      "phase": "Compounding: repeat winners with fresh themes; push watch-time per viewer",
+      "purpose": "visual + replayable (colours)",
+      "festival_check": true
+    },
+    {
+      "day": 40,
+      "date": "2027-01-15",
+      "weekday": "Friday",
+      "post_time": "18:00",
+      "timezone": "Asia/Kolkata",
+      "language": "english",
+      "target_seconds": 90,
+      "topic": {
+        "id": "cal_40_slow_slow_turtle",
+        "category": "animals",
+        "title_hint": "Slow Slow Turtle",
+        "theme": "walking slowly like a friendly turtle",
+        "learning_goal": "slow and fast",
+        "keywords": [
+          "animals",
+          "turtle",
+          "slow"
+        ]
+      },
+      "palette": "buttercup_park",
+      "melody_mode": "marimba_d",
+      "cast": [
+        "pip_bunny",
+        "milo_bear",
+        "tara_bird"
+      ],
+      "series": "Friday Animals",
+      "phase": "Compounding: repeat winners with fresh themes; push watch-time per viewer",
+      "purpose": "broad appeal (animals)",
+      "festival_check": false
+    },
+    {
+      "day": 41,
+      "date": "2027-01-16",
+      "weekday": "Saturday",
+      "post_time": "10:00",
+      "timezone": "Asia/Kolkata",
+      "language": "english",
+      "target_seconds": 150,
+      "topic": {
+        "id": "cal_41_saying_sorry_softly",
+        "category": "manners",
+        "title_hint": "Saying Sorry Softly",
+        "theme": "saying sorry softly and making friends again",
+        "learning_goal": "apologising kindly",
+        "keywords": [
+          "sorry",
+          "friends",
+          "kind"
+        ]
+      },
+      "palette": "sunny_meadow",
+      "melody_mode": "bounce_c",
+      "cast": [
+        "pip_bunny",
+        "milo_bear"
+      ],
+      "series": "Saturday Manners",
+      "phase": "Compounding: repeat winners with fresh themes; push watch-time per viewer",
+      "purpose": "weekend long special (150s)",
+      "festival_check": false
+    },
+    {
+      "day": 42,
+      "date": "2027-01-17",
+      "weekday": "Sunday",
+      "post_time": "10:00",
+      "timezone": "Asia/Kolkata",
+      "language": "hinglish",
+      "target_seconds": 150,
+      "topic": {
+        "id": "cal_42_dreamy_little_boat",
+        "category": "bedtime",
+        "title_hint": "Dreamy Little Boat",
+        "theme": "rocking in a dreamy boat across a calm moon lake",
+        "learning_goal": "slow breathing and calm",
+        "keywords": [
+          "dream",
+          "boat",
+          "lullaby"
+        ]
+      },
+      "palette": "peach_morning",
+      "melody_mode": "bell_g",
+      "cast": [
+        "milo_bear",
+        "tara_bird",
+        "pip_bunny"
+      ],
+      "series": "Sunday Bedtime",
+      "phase": "Compounding: repeat winners with fresh themes; push watch-time per viewer",
+      "purpose": "calm / sleep playlist watch-time",
+      "festival_check": false
+    },
+    {
+      "day": 43,
+      "date": "2027-01-18",
+      "weekday": "Monday",
+      "post_time": "18:00",
+      "timezone": "Asia/Kolkata",
+      "language": "hinglish",
+      "target_seconds": 90,
+      "topic": {
+        "id": "cal_43_sip_sip_water_song",
+        "category": "routines",
+        "title_hint": "Sip Sip Water Song",
+        "theme": "drinking a little water through the day",
+        "learning_goal": "drinking water happily",
+        "keywords": [
+          "water",
+          "drink",
+          "healthy"
+        ]
+      },
+      "palette": "mint_lagoon",
+      "melody_mode": "bell_g",
+      "cast": [
+        "tara_bird",
+        "pip_bunny"
+      ],
+      "series": "Monday Routines",
+      "phase": "Compounding: repeat winners with fresh themes; push watch-time per viewer",
+      "purpose": "routine habit / parent-search topic",
+      "festival_check": false
+    },
+    {
+      "day": 44,
+      "date": "2027-01-19",
+      "weekday": "Tuesday",
+      "post_time": "18:00",
+      "timezone": "Asia/Kolkata",
+      "language": "english",
+      "target_seconds": 90,
+      "topic": {
+        "id": "cal_44_nine_tiny_pebbles",
+        "category": "numbers",
+        "title_hint": "Nine Tiny Pebbles",
+        "theme": "counting one to nine smooth pebbles by the stream",
+        "learning_goal": "counting 1 to 9",
+        "keywords": [
+          "counting",
+          "nine",
+          "pebbles"
+        ]
+      },
+      "palette": "lavender_cloud",
+      "melody_mode": "waltz_c",
+      "cast": [
+        "pip_bunny",
+        "milo_bear",
+        "tara_bird"
+      ],
+      "series": "Tuesday Numbers",
+      "phase": "Compounding: repeat winners with fresh themes; push watch-time per viewer",
+      "purpose": "high replay value (counting)",
+      "festival_check": false
+    },
+    {
+      "day": 45,
+      "date": "2027-01-20",
+      "weekday": "Wednesday",
+      "post_time": "18:00",
+      "timezone": "Asia/Kolkata",
+      "language": "english",
+      "target_seconds": 90,
+      "topic": {
+        "id": "cal_45_p_q_r_picnic",
+        "category": "abc",
+        "title_hint": "P Q R Picnic",
+        "theme": "sharing a picnic with P, Q and R sounds",
+        "learning_goal": "letter sounds P Q R",
+        "keywords": [
+          "abc",
+          "phonics",
+          "p q r"
+        ]
+      },
+      "palette": "buttercup_park",
+      "melody_mode": "marimba_d",
+      "cast": [
+        "pip_bunny",
+        "milo_bear"
+      ],
+      "series": "Wednesday Abc",
+      "phase": "Compounding: repeat winners with fresh themes; push watch-time per viewer",
+      "purpose": "parent-search topic (phonics)",
+      "festival_check": false
+    },
+    {
+      "day": 46,
+      "date": "2027-01-21",
+      "weekday": "Thursday",
+      "post_time": "18:00",
+      "timezone": "Asia/Kolkata",
+      "language": "english",
+      "target_seconds": 90,
+      "topic": {
+        "id": "cal_46_square_and_triangle_town",
+        "category": "colours",
+        "title_hint": "Square and Triangle Town",
+        "theme": "building a little town from squares and triangles",
+        "learning_goal": "recognising squares and triangles",
+        "keywords": [
+          "shapes",
+          "square",
+          "triangle"
+        ]
+      },
+      "palette": "sunny_meadow",
+      "melody_mode": "bounce_c",
+      "cast": [
+        "milo_bear",
+        "tara_bird",
+        "pip_bunny"
+      ],
+      "series": "Thursday Colours",
+      "phase": "Compounding: repeat winners with fresh themes; push watch-time per viewer",
+      "purpose": "visual + replayable (colours)",
+      "festival_check": false
+    },
+    {
+      "day": 47,
+      "date": "2027-01-22",
+      "weekday": "Friday",
+      "post_time": "18:00",
+      "timezone": "Asia/Kolkata",
+      "language": "english",
+      "target_seconds": 90,
+      "topic": {
+        "id": "cal_47_little_birds_wake_up",
+        "category": "animals",
+        "title_hint": "Little Birds Wake Up",
+        "theme": "listening to little birds chirp at sunrise",
+        "learning_goal": "bird sounds",
+        "keywords": [
+          "animals",
+          "bird",
+          "morning"
+        ]
+      },
+      "palette": "peach_morning",
+      "melody_mode": "skip_f",
+      "cast": [
+        "tara_bird",
+        "pip_bunny"
+      ],
+      "series": "Friday Animals",
+      "phase": "Compounding: repeat winners with fresh themes; push watch-time per viewer",
+      "purpose": "broad appeal (animals)",
+      "festival_check": false
+    },
+    {
+      "day": 48,
+      "date": "2027-01-23",
+      "weekday": "Saturday",
+      "post_time": "10:00",
+      "timezone": "Asia/Kolkata",
+      "language": "english",
+      "target_seconds": 150,
+      "topic": {
+        "id": "cal_48_little_helpers_at_home",
+        "category": "manners",
+        "title_hint": "Little Helpers at Home",
+        "theme": "helping at home by setting spoons and folding socks",
+        "learning_goal": "helping family",
+        "keywords": [
+          "helping",
+          "home",
+          "family"
+        ]
+      },
+      "palette": "mint_lagoon",
+      "melody_mode": "bell_g",
+      "cast": [
+        "pip_bunny",
+        "milo_bear",
+        "tara_bird"
+      ],
+      "series": "Saturday Manners",
+      "phase": "Compounding: repeat winners with fresh themes; push watch-time per viewer",
+      "purpose": "weekend long special (150s)",
+      "festival_check": false
+    },
+    {
+      "day": 49,
+      "date": "2027-01-24",
+      "weekday": "Sunday",
+      "post_time": "10:00",
+      "timezone": "Asia/Kolkata",
+      "language": "hinglish",
+      "target_seconds": 150,
+      "topic": {
+        "id": "cal_49_teddy_says_goodnight",
+        "category": "bedtime",
+        "title_hint": "Teddy Says Goodnight",
+        "theme": "tucking teddy in and saying goodnight",
+        "learning_goal": "bedtime with a soft toy",
+        "keywords": [
+          "teddy",
+          "goodnight",
+          "sleep"
+        ]
+      },
+      "palette": "lavender_cloud",
+      "melody_mode": "waltz_c",
+      "cast": [
+        "pip_bunny",
+        "milo_bear"
+      ],
+      "series": "Sunday Bedtime",
+      "phase": "Compounding: repeat winners with fresh themes; push watch-time per viewer",
+      "purpose": "calm / sleep playlist watch-time",
+      "festival_check": false
+    },
+    {
+      "day": 50,
+      "date": "2027-01-25",
+      "weekday": "Monday",
+      "post_time": "18:00",
+      "timezone": "Asia/Kolkata",
+      "language": "hinglish",
+      "target_seconds": 90,
+      "topic": {
+        "id": "cal_50_pack_my_little_bag",
+        "category": "routines",
+        "title_hint": "Pack My Little Bag",
+        "theme": "packing a small bag for playschool",
+        "learning_goal": "getting ready for school with a checklist",
+        "keywords": [
+          "bag",
+          "school",
+          "pack"
+        ]
+      },
+      "palette": "buttercup_park",
+      "melody_mode": "marimba_d",
+      "cast": [
+        "milo_bear",
+        "tara_bird",
+        "pip_bunny"
+      ],
+      "series": "Monday Routines",
+      "phase": "Compounding: repeat winners with fresh themes; push watch-time per viewer",
+      "purpose": "routine habit / parent-search topic",
+      "festival_check": false
+    },
+    {
+      "day": 51,
+      "date": "2027-01-26",
+      "weekday": "Tuesday",
+      "post_time": "18:00",
+      "timezone": "Asia/Kolkata",
+      "language": "hinglish",
+      "target_seconds": 90,
+      "topic": {
+        "id": "cal_51_marching_steps_and_flag_colo",
+        "category": "numbers",
+        "title_hint": "Marching Steps and Flag Colours",
+        "theme": "counting ten happy steps and waving a flag on Republic Day",
+        "learning_goal": "counting 1 to 10 and a festival day",
+        "keywords": [
+          "republic day",
+          "counting",
+          "flag",
+          "steps"
+        ]
+      },
+      "palette": "sunny_meadow",
+      "melody_mode": "bounce_c",
+      "cast": [
+        "tara_bird",
+        "pip_bunny"
+      ],
+      "series": "Tuesday Numbers",
+      "phase": "Compounding: repeat winners with fresh themes; push watch-time per viewer",
+      "purpose": "high replay value (counting)",
+      "festival_check": true
+    },
+    {
+      "day": 52,
+      "date": "2027-01-27",
+      "weekday": "Wednesday",
+      "post_time": "18:00",
+      "timezone": "Asia/Kolkata",
+      "language": "english",
+      "target_seconds": 90,
+      "topic": {
+        "id": "cal_52_s_t_u_sunny_day",
+        "category": "abc",
+        "title_hint": "S T U Sunny Day",
+        "theme": "singing S, T and U sounds on a sunny day",
+        "learning_goal": "letter sounds S T U",
+        "keywords": [
+          "abc",
+          "phonics",
+          "s t u"
+        ]
+      },
+      "palette": "peach_morning",
+      "melody_mode": "skip_f",
+      "cast": [
+        "pip_bunny",
+        "milo_bear",
+        "tara_bird"
+      ],
+      "series": "Wednesday Abc",
+      "phase": "Compounding: repeat winners with fresh themes; push watch-time per viewer",
+      "purpose": "parent-search topic (phonics)",
+      "festival_check": false
+    },
+    {
+      "day": 53,
+      "date": "2027-01-28",
+      "weekday": "Thursday",
+      "post_time": "18:00",
+      "timezone": "Asia/Kolkata",
+      "language": "english",
+      "target_seconds": 90,
+      "topic": {
+        "id": "cal_53_rainbow_after_rain",
+        "category": "colours",
+        "title_hint": "Rainbow After Rain",
+        "theme": "naming the colours of a rainbow after a gentle shower",
+        "learning_goal": "rainbow colour order",
+        "keywords": [
+          "rainbow",
+          "colours",
+          "rain"
+        ]
+      },
+      "palette": "mint_lagoon",
+      "melody_mode": "bell_g",
+      "cast": [
+        "pip_bunny",
+        "milo_bear"
+      ],
+      "series": "Thursday Colours",
+      "phase": "Compounding: repeat winners with fresh themes; push watch-time per viewer",
+      "purpose": "visual + replayable (colours)",
+      "festival_check": false
+    },
+    {
+      "day": 54,
+      "date": "2027-01-29",
+      "weekday": "Friday",
+      "post_time": "18:00",
+      "timezone": "Asia/Kolkata",
+      "language": "english",
+      "target_seconds": 90,
+      "topic": {
+        "id": "cal_54_butterfly_garden",
+        "category": "animals",
+        "title_hint": "Butterfly Garden",
+        "theme": "watching butterflies flutter between flowers",
+        "learning_goal": "insects and flowers",
+        "keywords": [
+          "animals",
+          "butterfly",
+          "flowers"
+        ]
+      },
+      "palette": "lavender_cloud",
+      "melody_mode": "waltz_c",
+      "cast": [
+        "milo_bear",
+        "tara_bird",
+        "pip_bunny"
+      ],
+      "series": "Friday Animals",
+      "phase": "Compounding: repeat winners with fresh themes; push watch-time per viewer",
+      "purpose": "broad appeal (animals)",
+      "festival_check": false
+    },
+    {
+      "day": 55,
+      "date": "2027-01-30",
+      "weekday": "Saturday",
+      "post_time": "10:00",
+      "timezone": "Asia/Kolkata",
+      "language": "english",
+      "target_seconds": 150,
+      "topic": {
+        "id": "cal_55_waiting_for_my_turn",
+        "category": "manners",
+        "title_hint": "Waiting for My Turn",
+        "theme": "waiting quietly for a turn on the slide",
+        "learning_goal": "patience and turns",
+        "keywords": [
+          "waiting",
+          "turn",
+          "patient"
+        ]
+      },
+      "palette": "buttercup_park",
+      "melody_mode": "marimba_d",
+      "cast": [
+        "tara_bird",
+        "pip_bunny"
+      ],
+      "series": "Saturday Manners",
+      "phase": "Compounding: repeat winners with fresh themes; push watch-time per viewer",
+      "purpose": "weekend long special (150s)",
+      "festival_check": false
+    },
+    {
+      "day": 56,
+      "date": "2027-01-31",
+      "weekday": "Sunday",
+      "post_time": "10:00",
+      "timezone": "Asia/Kolkata",
+      "language": "hinglish",
+      "target_seconds": 150,
+      "topic": {
+        "id": "cal_56_sleepy_sunrise_wait",
+        "category": "bedtime",
+        "title_hint": "Sleepy Sunrise Wait",
+        "theme": "dreaming until the sunrise says good morning",
+        "learning_goal": "sleep until morning",
+        "keywords": [
+          "sunrise",
+          "dream",
+          "sleep"
+        ]
+      },
+      "palette": "sunny_meadow",
+      "melody_mode": "bell_g",
+      "cast": [
+        "pip_bunny",
+        "milo_bear",
+        "tara_bird"
+      ],
+      "series": "Sunday Bedtime",
+      "phase": "Compounding: repeat winners with fresh themes; push watch-time per viewer",
+      "purpose": "calm / sleep playlist watch-time",
+      "festival_check": false
+    },
+    {
+      "day": 57,
+      "date": "2027-02-01",
+      "weekday": "Monday",
+      "post_time": "18:00",
+      "timezone": "Asia/Kolkata",
+      "language": "hinglish",
+      "target_seconds": 90,
+      "topic": {
+        "id": "cal_57_hello_and_goodbye_wave",
+        "category": "routines",
+        "title_hint": "Hello and Goodbye Wave",
+        "theme": "saying hello and goodbye with a friendly wave",
+        "learning_goal": "greetings and goodbyes",
+        "keywords": [
+          "hello",
+          "goodbye",
+          "wave"
+        ]
+      },
+      "palette": "peach_morning",
+      "melody_mode": "skip_f",
+      "cast": [
+        "pip_bunny",
+        "milo_bear"
+      ],
+      "series": "Monday Routines",
+      "phase": "Compounding: repeat winners with fresh themes; push watch-time per viewer",
+      "purpose": "routine habit / parent-search topic",
+      "festival_check": false
+    },
+    {
+      "day": 58,
+      "date": "2027-02-02",
+      "weekday": "Tuesday",
+      "post_time": "18:00",
+      "timezone": "Asia/Kolkata",
+      "language": "english",
+      "target_seconds": 90,
+      "topic": {
+        "id": "cal_58_ten_little_lights_count_down",
+        "category": "numbers",
+        "title_hint": "Ten Little Lights Count Down",
+        "theme": "counting down from ten to one as little lights go to sleep",
+        "learning_goal": "counting backwards 10 to 1",
+        "keywords": [
+          "countdown",
+          "ten",
+          "numbers"
+        ]
+      },
+      "palette": "mint_lagoon",
+      "melody_mode": "bell_g",
+      "cast": [
+        "milo_bear",
+        "tara_bird",
+        "pip_bunny"
+      ],
+      "series": "Tuesday Numbers",
+      "phase": "Compounding: repeat winners with fresh themes; push watch-time per viewer",
+      "purpose": "high replay value (counting)",
+      "festival_check": false
+    },
+    {
+      "day": 59,
+      "date": "2027-02-03",
+      "weekday": "Wednesday",
+      "post_time": "18:00",
+      "timezone": "Asia/Kolkata",
+      "language": "english",
+      "target_seconds": 90,
+      "topic": {
+        "id": "cal_59_five_happy_vowels",
+        "category": "abc",
+        "title_hint": "Five Happy Vowels",
+        "theme": "making funny faces with A, E, I, O and U",
+        "learning_goal": "hearing the five vowels",
+        "keywords": [
+          "vowels",
+          "abc",
+          "sounds"
+        ]
+      },
+      "palette": "lavender_cloud",
+      "melody_mode": "waltz_c",
+      "cast": [
+        "tara_bird",
+        "pip_bunny"
+      ],
+      "series": "Wednesday Abc",
+      "phase": "Compounding: repeat winners with fresh themes; push watch-time per viewer",
+      "purpose": "parent-search topic (phonics)",
+      "festival_check": false
+    },
+    {
+      "day": 60,
+      "date": "2027-02-04",
+      "weekday": "Thursday",
+      "post_time": "18:00",
+      "timezone": "Asia/Kolkata",
+      "language": "english",
+      "target_seconds": 90,
+      "topic": {
+        "id": "cal_60_orange_and_purple_picnic",
+        "category": "colours",
+        "title_hint": "Orange and Purple Picnic",
+        "theme": "matching orange carrots and purple grapes",
+        "learning_goal": "recognising orange and purple",
+        "keywords": [
+          "colours",
+          "orange",
+          "purple"
+        ]
+      },
+      "palette": "buttercup_park",
+      "melody_mode": "marimba_d",
+      "cast": [
+        "pip_bunny",
+        "milo_bear",
+        "tara_bird"
+      ],
+      "series": "Thursday Colours",
+      "phase": "Compounding: repeat winners with fresh themes; push watch-time per viewer",
+      "purpose": "visual + replayable (colours)",
+      "festival_check": false
+    }
+  ]
+}

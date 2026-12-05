@@ -40,6 +40,7 @@ import ai_images           # noqa: E402
 import characters          # noqa: E402
 import scenes              # noqa: E402
 import publish_youtube     # noqa: E402
+import calendar_plan       # noqa: E402
 import kids_main           # noqa: E402
 
 PASSED = []
@@ -94,7 +95,17 @@ def run_offline_tests():
         assert b1["palette"]["name"] != b2["palette"]["name"], "Palette should rotate"
         assert b1["melody_mode"] != b2["melody_mode"], "Melody mode should rotate"
         assert 2 <= len(b1["cast"]) <= 3
-        ok("topics weekly series, weekday/weekend slots & variety rotation")
+
+        # Master calendar lookup & override (60-day plan)
+        cal = calendar_plan.load()
+        assert cal["videos"] == 60 and len(cal["days"]) == 60
+        e1 = calendar_plan.entry_for("2026-12-07")
+        assert e1["topic"]["title_hint"] == "Stretch Like a Bunny" and e1["language"] == "hinglish" and e1["post_time"] == "18:00"
+        e_sun = calendar_plan.entry_for("2026-12-13")
+        assert e_sun["topic"]["category"] == "bedtime" and e_sun["target_seconds"] == 150 and e_sun["post_time"] == "10:00"
+        b_cal = topics.pick_topic(history_path=hist_path, override=calendar_plan.to_override(e1))
+        assert b_cal["topic"]["id"] == e1["topic"]["id"] and b_cal["palette"]["name"] == e1["palette"]
+        ok("topics weekly series, master calendar (60d) & variety rotation")
 
         # 3. Song writer stub & validation
         target_total = 60

@@ -15,14 +15,14 @@ on:
         type: string
         default: ""
       language:
-        description: "Song language"
+        description: "Song language (auto = use master calendar's language)"
         type: choice
-        options: [english, hindi, hinglish]
-        default: english
+        options: [auto, english, hindi, hinglish]
+        default: auto
       target_seconds:
-        description: "Target video length in seconds (60-150)"
+        description: "Target video length in seconds (blank = calendar 90s/150s)"
         type: string
-        default: "90"
+        default: ""
       music_provider:
         description: "Music provider"
         type: choice
@@ -86,9 +86,15 @@ jobs:
         run: python kids-bot/tests/offline_test.py
       - name: Generate and publish/preview kids nursery-rhyme video
         run: |
-          set --
+          set -- --calendar-auto
           if [ -n "$INPUT_THEME" ]; then
             set -- "$@" --theme "$INPUT_THEME"
+          fi
+          if [ -n "$INPUT_LANGUAGE" ] && [ "$INPUT_LANGUAGE" != "auto" ]; then
+            set -- "$@" --language "$INPUT_LANGUAGE"
+          fi
+          if [ -n "$INPUT_TARGET_SECONDS" ]; then
+            set -- "$@" --target-seconds "$INPUT_TARGET_SECONDS"
           fi
           if [ "$INPUT_USE_STUB" = "true" ]; then
             set -- "$@" --stub
@@ -120,6 +126,8 @@ jobs:
           python kids-bot/src/kids_main.py "$@"
         env:
           INPUT_THEME: ${{ inputs.theme }}
+          INPUT_LANGUAGE: ${{ inputs.language }}
+          INPUT_TARGET_SECONDS: ${{ inputs.target_seconds }}
           INPUT_USE_STUB: ${{ inputs.use_stub }}
           INPUT_DRY_RUN: ${{ inputs.dry_run }}
           INPUT_FORCE_APPROVE: ${{ inputs.force_approve }}
@@ -137,8 +145,8 @@ jobs:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
-          KIDS_LANGUAGE: ${{ inputs.language || vars.KIDS_LANGUAGE || 'english' }}
-          KIDS_VIDEO_SECONDS: ${{ inputs.target_seconds || vars.KIDS_VIDEO_SECONDS || '90' }}
+          KIDS_LANGUAGE: ${{ vars.KIDS_LANGUAGE || 'english' }}
+          KIDS_VIDEO_SECONDS: ${{ vars.KIDS_VIDEO_SECONDS || '90' }}
           KIDS_POST_TIME_WEEKDAY: ${{ vars.KIDS_POST_TIME_WEEKDAY || '18:00' }}
           KIDS_POST_TIME_WEEKEND: ${{ vars.KIDS_POST_TIME_WEEKEND || '10:00' }}
           TIMEZONE: ${{ vars.TIMEZONE || 'Asia/Kolkata' }}
