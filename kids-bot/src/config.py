@@ -45,8 +45,8 @@ if KIDS_LANGUAGE not in ("english", "hindi", "hinglish"):
 KIDS_VIDEO_SECONDS = max(60, min(150, _int("KIDS_VIDEO_SECONDS", 90)))
 KIDS_STYLE_PROMPT = env(
     "KIDS_STYLE_PROMPT",
-    "soft pastel storybook 2D children's illustration, cute rounded original animal friends, "
-    "warm sunny daylight, gentle non-harsh colours, clean smooth outlines, no text, no watermarks",
+    "soft pastel 2D storybook illustration, rounded cute original animal friends, "
+    "warm sunny daylight, gentle colours, clean smooth outlines, no text, no watermarks",
 )
 KIDS_SEED = _int("KIDS_SEED", 42)
 MUSIC_PROVIDER = (env("MUSIC_PROVIDER", "auto") or "auto").strip().lower()
@@ -81,8 +81,10 @@ KIDS_ACESTEP_URL = env("KIDS_ACESTEP_URL", "") or ""
 KIDS_ACESTEP_DIR = env("KIDS_ACESTEP_DIR", "") or ""
 
 # ---------------- Scheduling & Integration (compatible with cartoon-bot/src helpers) ----------------
-# 18:00 IST = prime toddler/family evening viewing window (best daily long-form kids slot)
-POST_TIME = env("KIDS_POST_TIME", env("POST_TIME", "18:00")) or "18:00"
+# Channel rules: Weekdays (Mon-Fri) 18:00 IST, Weekends (Sat-Sun) 10:00 IST
+POST_TIME_WEEKDAY = env("KIDS_POST_TIME_WEEKDAY", "18:00") or "18:00"
+POST_TIME_WEEKEND = env("KIDS_POST_TIME_WEEKEND", "10:00") or "10:00"
+POST_TIME = env("KIDS_POST_TIME", env("POST_TIME", POST_TIME_WEEKDAY)) or POST_TIME_WEEKDAY
 POST_TIMES = [t.strip() for t in (env("KIDS_POST_TIMES", "") or POST_TIME).split(",") if t.strip()]
 TIMEZONE = env("TIMEZONE", "Asia/Kolkata") or "Asia/Kolkata"
 LATE_GRACE_MINUTES = _int("LATE_GRACE_MINUTES", 180)

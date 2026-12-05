@@ -35,13 +35,21 @@ CURRICULUM = [
     },
     {
         "id": "routine_bedtime_moon",
-        "category": "routines",
+        "category": "bedtime",
         "title_hint": "Sleepy Little Cloud",
         "theme": "getting cozy for bedtime under the gentle moon",
         "learning_goal": "calm wind-down routine for sleep",
         "keywords": ["sleep", "bedtime", "moon", "pajamas", "goodnight"],
     },
-    # Colours
+    {
+        "id": "bedtime_starlight_blanket",
+        "category": "bedtime",
+        "title_hint": "Soft Blanket Lullaby",
+        "theme": "yawning softly and tucking toys in under a warm blanket",
+        "learning_goal": "slow breathing and calm bedtime rest",
+        "keywords": ["lullaby", "bedtime", "sleepy", "rest", "calm"],
+    },
+    # Colours & Shapes
     {
         "id": "colours_garden_walk",
         "category": "colours",
@@ -57,6 +65,14 @@ CURRICULUM = [
         "theme": "matching bright fruits and snacks by colour",
         "learning_goal": "naming orange, purple, red, and yellow foods",
         "keywords": ["colours", "colors", "fruit", "orange", "purple", "picnic"],
+    },
+    {
+        "id": "colours_sunny_shapes",
+        "category": "colours",
+        "title_hint": "Circle Square Triangle",
+        "theme": "spotting circles, squares, stars, and triangles in bright colours",
+        "learning_goal": "naming simple shapes and colours slowly and clearly",
+        "keywords": ["shapes", "circle", "square", "triangle", "colours"],
     },
     # Numbers
     {
@@ -156,6 +172,30 @@ PALETTES = [
 
 MELODY_MODES = ["bounce_c", "skip_f", "bell_g", "waltz_c", "marimba_d"]
 
+# Weekly series schedule (weekday(): 0=Mon .. 6=Sun)
+WEEKLY_SERIES = {
+    0: ("routines",),
+    1: ("numbers",),
+    2: ("abc",),
+    3: ("colours",),
+    4: ("animals",),
+    5: ("emotions", "manners"),
+    6: ("bedtime",),
+}
+
+
+def weekly_categories(day_or_dt=None):
+    """Return allowed categories for the given date/weekday per Sunny Sprouts weekly series."""
+    if day_or_dt is None:
+        import datetime as dt
+        try:
+            from zoneinfo import ZoneInfo
+            day_or_dt = dt.datetime.now(ZoneInfo(C.TIMEZONE))
+        except Exception:
+            day_or_dt = dt.datetime.now()
+    wd = day_or_dt.weekday()
+    return WEEKLY_SERIES.get(wd, ("routines",))
+
 
 def load_history(history_path=None):
     path = history_path or C.HISTORY_FILE
@@ -196,31 +236,36 @@ def _match_theme(theme_query):
     }
 
 
-def pick_topic(theme=None, history_path=None, seed=None):
-    """Pick an unrepeated curriculum topic (or match --theme) plus rotated palette, melody, and cast."""
+def pick_topic(theme=None, history_path=None, seed=None, slot_dt=None):
+    """Pick an unrepeated weekly-series topic (or match --theme) plus rotated palette, melody, and cast."""
     hist = load_history(history_path)
     episodes = hist.get("episodes", [])
-    recent_ids = [e.get("topic_id") for e in episodes[-len(CURRICULUM) + 2:]]
-    recent_cats = [e.get("category") for e in episodes[-2:]]
+    recent_ids = {e.get("topic_id") for e in episodes[-len(CURRICULUM):] if e.get("topic_id")}
     recent_palettes = [e.get("palette_name") for e in episodes[-2:]]
     recent_melodies = [e.get("melody_mode") for e in episodes[-2:]]
 
     if theme:
         chosen = _match_theme(theme)
     else:
-        candidates = [c for c in CURRICULUM if c["id"] not in recent_ids]
-        if not candidates:
-            candidates = list(CURRICULUM)
-        diverse_cat = [c for c in candidates if c["category"] not in recent_cats]
-        pool = diverse_cat or candidates
+        allowed_cats = set(weekly_categories(slot_dt))
+        series_pool = [c for c in CURRICULUM if c["category"] in allowed_cats] or list(CURRICULUM)
+        unseen = [c for c in series_pool if c["id"] not in recent_ids]
+        pool = unseen or series_pool
         rng = random.Random(seed if seed is not None else (C.KIDS_SEED + len(episodes)))
         chosen = dict(rng.choice(pool))
 
     ep_idx = len(episodes)
-    pal_pool = [p for p in PALETTES if p["name"] not in recent_palettes] or PALETTES
-    mel_pool = [m for m in MELODY_MODES if m not in recent_melodies] or MELODY_MODES
-    palette = pal_pool[ep_idx % len(pal_pool)]
-    melody = mel_pool[ep_idx % len(mel_pool)]
+    is_bedtime = chosen["category"] == "bedtime" or "bedtime" in chosen["id"] or "lullaby" in chosen["theme"].lower()
+    if is_bedtime:
+        palette = {"name": "starry_lullaby", "sky": (48, 58, 114), "ground": (92, 112, 146), "accent": (255, 226, 138)}
+        melody = "lullaby_c"
+        tempo_bpm = 72
+    else:
+        pal_pool = [p for p in PALETTES if p["name"] not in recent_palettes] or PALETTES
+        mel_pool = [m for m in MELODY_MODES if m not in recent_melodies] or MELODY_MODES
+        palette = pal_pool[ep_idx % len(pal_pool)]
+        melody = mel_pool[ep_idx % len(mel_pool)]
+        tempo_bpm = 92 + (ep_idx % 3) * 4
 
     # Rotate 2-3 original cast members across episodes
     cast_rotation = [
@@ -237,6 +282,8 @@ def pick_topic(theme=None, history_path=None, seed=None):
         "topic": chosen,
         "palette": palette,
         "melody_mode": melody,
+        "tempo_bpm": tempo_bpm,
+        "is_bedtime": is_bedtime,
         "cast": cast,
         "episode_number": ep_idx + 1,
         "seed": seed if seed is not None else ep_seed,

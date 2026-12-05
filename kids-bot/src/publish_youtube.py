@@ -6,6 +6,7 @@ Guarantees:
   - First 20 uploads enforce REVIEW_MODE=approve (human must /post in Telegram).
   - History is written ONLY after a successful YouTube upload.
 """
+import datetime as dt
 import os
 import time
 import requests
@@ -21,6 +22,28 @@ import storage  # noqa: E402
 import youtube  # noqa: E402
 
 REMOTE_HISTORY_KEY = "kids_history.json"
+
+
+def _parse_hhmm(hhmm):
+    h, m = (int(x) for x in hhmm.split(":"))
+    return dt.time(h, m)
+
+
+def slot_for_day(day):
+    """Sunny Sprouts schedule: weekdays 18:00 IST, weekends 10:00 IST."""
+    t_str = C.POST_TIME_WEEKEND if day.weekday() in (5, 6) else C.POST_TIME_WEEKDAY
+    return dt.datetime.combine(day, _parse_hhmm(t_str), tzinfo=slots.TZ)
+
+
+def next_kids_slot(at=None, done_keys=()):
+    """Next unposted weekday (18:00 IST) or weekend (10:00 IST) slot."""
+    at = at or slots.now()
+    for d in (-1, 0, 1, 2):
+        s = slot_for_day(at.date() + dt.timedelta(days=d))
+        s_key = s.date().isoformat()
+        if s + dt.timedelta(minutes=C.LATE_GRACE_MINUTES) >= at and s_key not in done_keys:
+            return s
+    return slot_for_day(at.date() + dt.timedelta(days=2))
 
 
 def _storage_enabled():
@@ -131,8 +154,8 @@ def publish_episode(
     is_dry = C.DRY_RUN if dry_run is None else bool(dry_run)
     hist = load_shared_history(history_path)
     done_keys = {e.get("slot") for e in hist.get("episodes", []) if e.get("slot")}
-    slot_dt = slots.upcoming_slot(done=done_keys)
-    slot_key = slots.key(slot_dt)
+    slot_dt = next_kids_slot(done_keys=done_keys)
+    slot_key = slot_dt.date().isoformat()
     review_mode = effective_review_mode(history_path)
     payload = build_youtube_payload(video_path, thumb_path, meta)
 

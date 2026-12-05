@@ -55,7 +55,35 @@ _MODES = {
         "verse": [0, 2, 4, 2, 0, 4, 7, 4],
         "chorus": [7, 9, 7, 4, 5, 4, 2, 0],
     },
+    "lullaby_c": {
+        "root": 60,  # C4 (very slow, soft music-box + harp, no drums)
+        "chords": [[60, 64, 67], [65, 69, 72], [57, 60, 64], [67, 71, 74]],
+        "verse": [0, 4, 7, 4, 5, 4, 2, 0],
+        "chorus": [7, 4, 5, 4, 2, 0, 4, 0],
+    },
 }
+
+CATEGORY_MUSIC_PROMPTS = {
+    "routines": "cheerful acoustic ukulele, light marimba, gentle hand claps",
+    "numbers": "bouncy wooden xylophone, soft acoustic bass, bright bells",
+    "abc": "playful glockenspiel, cheerful acoustic guitar, gentle hand claps",
+    "colours": "bright sunny marimba, warm acoustic piano, soft ukulele",
+    "animals": "happy acoustic guitar, bouncy pizzicato strings, playful flute",
+    "emotions": "warm acoustic piano, gentle kalimba, soft acoustic guitar",
+    "manners": "friendly acoustic ukulele, soft marimba, warm bells",
+    "bedtime": "soft lullaby for toddlers, very slow, music box, soft harp, warm piano, gentle humming, no drums",
+}
+
+
+def music_style_prompt(song, topic_bundle=None):
+    """Build Sunny Sprouts music-style prompt (for ACE-Step singing generation)."""
+    bpm = int(song.get("tempo_bpm") or 96)
+    cat = ((topic_bundle or {}).get("topic") or {}).get("category", "routines")
+    is_bed = bool((topic_bundle or {}).get("is_bedtime")) or cat == "bedtime" or song.get("mood") == "calm_lullaby"
+    if is_bed:
+        return CATEGORY_MUSIC_PROMPTS["bedtime"]
+    base = CATEGORY_MUSIC_PROMPTS.get(cat, CATEGORY_MUSIC_PROMPTS["routines"])
+    return f"{base}, {bpm} bpm, clear friendly singing vocals, major key"
 
 
 def _midi_hz(m):
@@ -103,15 +131,16 @@ def synth_kids_bed(seconds, scene_spans, tempo_bpm=96, melody_mode="bounce_c", s
             env = np.minimum(1.0, tt / 0.008) * np.exp(-tt * 7.5)
             out[st:st + ln] += amp * (np.sin(2 * np.pi * f * tt) + 0.3 * np.sin(4 * np.pi * f * tt)) * env
 
-        # Gentle woodblock/shaker tick on beats 2 & 4
-        for beat_off in (1, 3):
-            st = int((t0 + beat_off * beat) * sr)
-            if st >= n:
-                break
-            ln = min(int(0.055 * sr), n - st)
-            tt = np.arange(ln, dtype=np.float32) / sr
-            f = 880.0 + rng.uniform(-30, 30)
-            out[st:st + ln] += 0.018 * np.sin(2 * np.pi * f * tt) * np.exp(-tt * 65.0)
+        # Gentle woodblock/shaker tick on beats 2 & 4 (omitted for slow lullabies / bedtime)
+        if melody_mode != "lullaby_c" and int(tempo_bpm) > 78:
+            for beat_off in (1, 3):
+                st = int((t0 + beat_off * beat) * sr)
+                if st >= n:
+                    break
+                ln = min(int(0.055 * sr), n - st)
+                tt = np.arange(ln, dtype=np.float32) / sr
+                f = 880.0 + rng.uniform(-30, 30)
+                out[st:st + ln] += 0.018 * np.sin(2 * np.pi * f * tt) * np.exp(-tt * 65.0)
 
     # 2. Playful glockenspiel/marimba melody following verse vs chorus sections
     root = mode["root"] + 12
@@ -493,7 +522,7 @@ def _try_acestep(song, work_dir):
     if C.KIDS_ACESTEP_URL:
         lyrics = "\n".join(ln for sec in song["sections"] for ln in sec["lines"])
         payload = {
-            "prompt": f"cheerful gentle toddler nursery rhyme, {song.get('mood', 'playful')}, acoustic marimba and light vocals",
+            "prompt": music_style_prompt(song),
             "lyrics": lyrics,
             "audio_duration": float(song.get("target_seconds") or C.KIDS_VIDEO_SECONDS) - C.INTRO_SECONDS - C.OUTRO_SECONDS,
         }

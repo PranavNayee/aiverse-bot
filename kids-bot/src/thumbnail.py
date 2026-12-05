@@ -11,13 +11,12 @@ TW, TH = 1280, 720
 
 
 def _short_title(title):
-    words = [w for w in (title or "Happy Kids Song").split() if w.strip()]
-    return " ".join(words[:5])
+    words = [w for w in (title or "Happy Song").split() if w.strip()]
+    return " ".join(words[:3])
 
 
 def generate_thumbnail(song, scene_paths, cast_names, cast_map, palette, out_jpg):
-    """Create a bright, high-contrast 1280x720 thumbnail with characters and short title."""
-    # Use the brightest daytime scene background as backdrop if available
+    """Create a bright, high-contrast 1280x720 thumbnail: 1 big happy face, <=3-word title, yellow badge."""
     bg_path = next(iter(scene_paths.values()), None) if scene_paths else None
     if bg_path and os.path.exists(bg_path):
         im = Image.open(bg_path).convert("RGB").resize((TW, TH), Image.LANCZOS)
@@ -26,30 +25,27 @@ def generate_thumbnail(song, scene_paths, cast_names, cast_map, palette, out_jpg
         d0 = ImageDraw.Draw(im)
         d0.ellipse((-120, int(TH * 0.68), TW + 120, int(TH * 1.35)), fill=palette["ground"])
 
-    # Soft sunlit radial wash on left side so title pops with high contrast
     overlay = Image.new("RGBA", (TW, TH), (0, 0, 0, 0))
     od = ImageDraw.Draw(overlay)
     od.rounded_rectangle((36, 36, TW - 36, TH - 36), radius=42, outline=(255, 255, 255, 235), width=10)
-    od.rounded_rectangle((62, 118, 700, 580), radius=44, fill=(32, 38, 78, 178), outline=(255, 224, 96, 235), width=6)
+    od.rounded_rectangle((62, 118, 710, 585), radius=44, fill=(32, 38, 78, 185), outline=(255, 224, 96, 240), width=6)
     im = Image.alpha_composite(im.convert("RGBA"), overlay).convert("RGB")
 
-    # Place 1-2 adorable characters large on the right half
-    show_chars = [c for c in cast_names if c in cast_map][:2] or list(cast_map.keys())[:2]
-    positions = [(985, 430, 1.35)] if len(show_chars) == 1 else [(840, 445, 1.08), (1085, 430, 1.12)]
-    for idx, (cid, (cx, cy, sc)) in enumerate(zip(show_chars, positions)):
-        characters.draw_character(
-            im,
-            cid,
-            t=0.4,
-            scene_t=0.4,
-            talk=0.6 if idx == 0 else 0.0,
-            cx=cx,
-            cy=cy,
-            action="wave",
-            scale=sc,
-            cast_info=cast_map.get(cid),
-            offset=idx * 0.5,
-        )
+    # One big happy character featured prominently on the right
+    lead_char = next((c for c in cast_names if c in cast_map), None) or next(iter(cast_map.keys()))
+    characters.draw_character(
+        im,
+        lead_char,
+        t=0.4,
+        scene_t=0.4,
+        talk=0.75,
+        cx=985,
+        cy=445,
+        action="wave",
+        scale=1.55,
+        cast_info=cast_map.get(lead_char),
+        offset=0.0,
+    )
 
     # Channel badge + big high-contrast short title on the left card
     d = ImageDraw.Draw(im, "RGBA")

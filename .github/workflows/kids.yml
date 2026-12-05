@@ -1,10 +1,13 @@
 name: Kids Nursery Rhyme Video
-# Scheduled ahead of the prime toddler/family evening slot (18:00 IST, Asia/Kolkata)
-# and runnable manually via workflow_dispatch (dry_run defaults to true for manual tests).
+# Sunny Sprouts daily schedule (Asia/Kolkata):
+#   Weekdays (Mon-Fri): 18:00 IST (runs at 15:47 / 16:53 IST, posts at 18:00 IST)
+#   Weekends (Sat-Sun): 10:00 IST (runs at 07:47 / 08:53 IST, posts at 10:00 IST)
 on:
   schedule:
-    - cron: "17 10 * * *"   # 15:47 IST (main run: prepares preview & waits for /post -> posts at 18:00 IST)
-    - cron: "23 11 * * *"   # 16:53 IST (backup trigger in case GitHub skips the first cron)
+    - cron: "17 10 * * 1-5" # 15:47 IST Mon-Fri -> posts at 18:00 IST
+    - cron: "23 11 * * 1-5" # 16:53 IST Mon-Fri (backup)
+    - cron: "17 2 * * 6,0"  # 07:47 IST Sat-Sun -> posts at 10:00 IST
+    - cron: "23 3 * * 6,0"  # 08:53 IST Sat-Sun (backup)
   workflow_dispatch:
     inputs:
       theme:
@@ -136,7 +139,8 @@ jobs:
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           KIDS_LANGUAGE: ${{ inputs.language || vars.KIDS_LANGUAGE || 'english' }}
           KIDS_VIDEO_SECONDS: ${{ inputs.target_seconds || vars.KIDS_VIDEO_SECONDS || '90' }}
-          KIDS_POST_TIMES: ${{ vars.KIDS_POST_TIMES || '18:00' }}
+          KIDS_POST_TIME_WEEKDAY: ${{ vars.KIDS_POST_TIME_WEEKDAY || '18:00' }}
+          KIDS_POST_TIME_WEEKEND: ${{ vars.KIDS_POST_TIME_WEEKEND || '10:00' }}
           TIMEZONE: ${{ vars.TIMEZONE || 'Asia/Kolkata' }}
           MUSIC_PROVIDER: ${{ inputs.music_provider || 'auto' }}
           IMAGE_PROVIDER: ${{ inputs.image_provider || 'auto' }}

@@ -60,8 +60,26 @@ def run_offline_tests():
     with tempfile.TemporaryDirectory() as tmp:
         hist_path = os.path.join(tmp, "history.json")
 
-        # 2. Topics picker & repeat avoidance
-        b1 = topics.pick_topic(history_path=hist_path, seed=42)
+        # 2. Topics picker, weekly series & repeat avoidance
+        import datetime as dt
+        mon_dt = dt.datetime(2026, 12, 7, 15, 0)   # Monday -> routines
+        sun_dt = dt.datetime(2026, 12, 6, 8, 0)    # Sunday -> bedtime lullaby
+        b_mon = topics.pick_topic(history_path=hist_path, seed=42, slot_dt=mon_dt)
+        b_sun = topics.pick_topic(history_path=hist_path, seed=42, slot_dt=sun_dt)
+        assert b_mon["topic"]["category"] == "routines"
+        assert b_sun["topic"]["category"] == "bedtime" and b_sun["is_bedtime"] is True
+        assert b_sun["melody_mode"] == "lullaby_c" and b_sun["tempo_bpm"] <= 78
+        assert "no drums" in music.music_style_prompt({"tempo_bpm": 72}, b_sun)
+
+        # Weekday 18:00 IST & Weekend 10:00 IST slot calculation
+        from zoneinfo import ZoneInfo
+        tz = ZoneInfo(C.TIMEZONE)
+        s_wkday = publish_youtube.next_kids_slot(dt.datetime(2026, 12, 7, 15, 30, tzinfo=tz))
+        s_wkend = publish_youtube.next_kids_slot(dt.datetime(2026, 12, 6, 8, 0, tzinfo=tz))
+        assert s_wkday.hour == 18 and s_wkday.minute == 0
+        assert s_wkend.hour == 10 and s_wkend.minute == 0
+
+        b1 = topics.pick_topic(history_path=hist_path, seed=42, slot_dt=mon_dt)
         topics.record_episode(
             {
                 "topic_id": b1["topic"]["id"],
@@ -71,23 +89,25 @@ def run_offline_tests():
             },
             history_path=hist_path,
         )
-        b2 = topics.pick_topic(history_path=hist_path, seed=42)
+        b2 = topics.pick_topic(history_path=hist_path, seed=42, slot_dt=mon_dt)
         assert b1["topic"]["id"] != b2["topic"]["id"], "Topics should avoid immediate repeats"
         assert b1["palette"]["name"] != b2["palette"]["name"], "Palette should rotate"
         assert b1["melody_mode"] != b2["melody_mode"], "Melody mode should rotate"
         assert 2 <= len(b1["cast"]) <= 3
-        ok("topics picker & variety rotation")
+        ok("topics weekly series, weekday/weekend slots & variety rotation")
 
         # 3. Song writer stub & validation
         target_total = 60
         song = song_writer.write_song(b1, language="english", target_seconds=target_total, use_stub=True)
-        assert 3 <= len(song["verses"]) <= 4
+        assert 2 <= len(song["verses"]) <= 4
         chorus_sections = [s for s in song["sections"] if s["kind"] == "chorus"]
         assert len(chorus_sections) >= 2, "Chorus must appear at least twice"
         assert len(song["storyboard"]) >= 8
         for sc in song["storyboard"]:
             assert 1 <= len(sc["lines"]) <= 2
-        ok("song_writer schema & stub")
+        import thumbnail as _th
+        assert len(_th._short_title("One Two Three Four Five").split()) <= 3
+        ok("song_writer schema (2+ verses, 3-word thumb) & stub")
 
         # 4. Safety check: approves original song, rejects copied rhyme & unsafe terms
         rep = safety_check.verify_song(song, use_llm=False)

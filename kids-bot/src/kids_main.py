@@ -51,25 +51,26 @@ def run_pipeline(
 
     # Sync shared history from Supabase if configured so topic rotation spans CI runs
     hist = publish_youtube.load_shared_history(hpath)
+    done_keys = {e.get("slot") for e in hist.get("episodes", []) if e.get("slot")}
+    target_slot = publish_youtube.next_kids_slot(done_keys=done_keys)
     if os.environ.get("KIDS_SCHEDULED", "").lower() == "true" and not is_dry:
         import slots as _slots
-        today_slot = _slots.key(_slots.slot_on(_slots.now().date(), 0))
-        done_keys = {e.get("slot") for e in hist.get("episodes", []) if e.get("slot")}
+        today_slot = _slots.now().date().isoformat()
         if today_slot in done_keys:
             log(f"Slot {today_slot} already published today; exiting cleanly.")
             return {"status": "already_posted_today", "slot": today_slot}
 
-    # 1. Topic (resumable)
+    # 1. Topic (resumable, aligned to Sunny Sprouts weekly series for target_slot)
     if episode_id:
         ep_dir = os.path.join(wroot, episode_id)
         topic_file = os.path.join(ep_dir, "topic.json")
         topic_bundle = read_json(topic_file) if (not force and os.path.exists(topic_file)) else None
         if topic_bundle is None:
-            topic_bundle = topics.pick_topic(theme=theme, history_path=hpath)
+            topic_bundle = topics.pick_topic(theme=theme, history_path=hpath, slot_dt=target_slot)
             os.makedirs(ep_dir, exist_ok=True)
             write_json(topic_file, topic_bundle)
     else:
-        topic_bundle = topics.pick_topic(theme=theme, history_path=hpath)
+        topic_bundle = topics.pick_topic(theme=theme, history_path=hpath, slot_dt=target_slot)
         episode_id = _make_episode_id(topic_bundle["topic"]["id"])
         ep_dir = os.path.join(wroot, episode_id)
         os.makedirs(ep_dir, exist_ok=True)

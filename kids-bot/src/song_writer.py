@@ -1,5 +1,4 @@
 """Original toddler song and storyboard writer using free LLMs (Gemini/Groq via cartoon-bot/src/llm.py)."""
-import math
 import re
 
 import config as C
@@ -13,10 +12,8 @@ def count_syllables(line):
     text = (line or "").strip()
     if not text:
         return 0
-    # Devanagari characters: count vowel signs + base consonants roughly
     dev = re.findall(r"[\u0900-\u097F]", text)
     if len(dev) > len(text) * 0.4:
-        # Rough Devanagari syllable approximation
         clusters = re.findall(r"[\u0905-\u0939\u0958-\u095F][\u093E-\u094C\u094D\u0902\u0903]?", text)
         return max(1, len(clusters))
     words = re.findall(r"[A-Za-z]+", text.lower())
@@ -30,100 +27,94 @@ def count_syllables(line):
 
 def _lang_instructions(language):
     if language == "hindi":
-        return "Write simple, joyful toddler Hindi lyrics in Devanagari script with short, easy-to-sing words."
+        return "Write simple toddler Hindi lyrics in Devanagari script with easy words."
     if language == "hinglish":
-        return ("Write joyful toddler Hinglish lyrics in easy Roman script (simple Hindi + simple English words "
-                "mixed naturally, like toddlers speak in India).")
-    return "Write simple, joyful toddler English lyrics with clear everyday words."
+        return "Hinglish: simple Hindi mixed with easy English, written in Roman script."
+    return "Simple English words a 2-year-old knows."
 
 
 def _build_prompt(topic_bundle, language, target_seconds, feedback=None):
     topic = topic_bundle["topic"]
     cast = topic_bundle["cast"]
     palette = topic_bundle["palette"]
-    # Intro (2s) + Outro (4s) leave song_seconds for the song scenes (~4.0s per scene)
+    tempo_bpm = int(topic_bundle.get("tempo_bpm") or (72 if topic_bundle.get("is_bedtime") else 96))
+    is_bedtime = bool(topic_bundle.get("is_bedtime"))
     song_secs = max(50, target_seconds - int(C.INTRO_SECONDS + C.OUTRO_SECONDS))
-    target_scenes = max(14, min(28, round(song_secs / 4.0)))
+    target_scenes = max(12, min(28, round(song_secs / 4.2)))
     fb_block = f"\nPREVIOUS DRAFT ISSUES TO FIX:\n{feedback}\n" if feedback else ""
+    bedtime_note = "\n- Bedtime song: very slow, soft, lullaby feel, ending calmly." if is_bedtime else ""
 
-    return f"""You are a children's songwriter creating an ORIGINAL toddler nursery-rhyme song (ages 1-5).
-Topic: {topic['theme']}
+    return f"""You are the lead creator for "{C.CHANNEL_NAME}", a YouTube channel of 100% original nursery-rhyme videos for toddlers aged 1-5. Every video is Made for Kids.
+
+TODAY'S ASSIGNMENT
+Topic: {topic['title_hint']}
+Theme: {topic['theme']}
 Learning goal: {topic['learning_goal']}
-Language: {language}. {_lang_instructions(language)}
-Original cast available (ONLY use these names): {', '.join(cast)}
-Visual mood palette: {palette['name']}
-Target song duration: ~{song_secs} seconds (~{target_scenes} storyboard scenes, 1 new visual every 3-5 seconds).
+Language: {language} ({_lang_instructions(language)})
+Length: {target_seconds} seconds (~{target_scenes} storyboard scenes, 1 scene every 3-5 seconds)
+Tempo: {tempo_bpm} BPM
+Cast: {', '.join(cast)}
+Palette: {palette['name']}
 {fb_block}
-STRICT ORIGINALITY & SAFETY RULES:
-1. 100% ORIGINAL lyrics and title. NEVER copy, parody, or echo famous rhymes (no Twinkle Twinkle, Wheels on the Bus, Baby Shark, Johny Johny, Baa Baa Black Sheep, Old MacDonald, Five Little Monkeys, CoComelon, etc.).
-2. Positive, gentle, soothing/playful toddler tone. No scary monsters, no fighting, no brands, no ads, no URLs.
-3. Structure:
-   - 3 to 4 short verses (2 to 4 lines each)
-   - 1 catchy repeating chorus (2 to 4 lines), appearing AFTER every verse (at least 2-3 times total)
-   - Each lyric line should be 8 to 12 syllables, easy to clap and sing along to.
-4. Storyboard: split the full song (following the exact section order: verse_1, chorus, verse_2, chorus, verse_3, chorus, ...) into {target_scenes - 2} to {target_scenes + 2} scenes, with 1 or 2 lyric lines per scene.
+SONG RULES
+- Write an original song: 2 verses + 1 chorus that repeats 2-3 times (sections order: verse, chorus, verse, chorus, optional chorus reprise).
+- Each line is 4-8 simple words (around 7-12 syllables). Use repetition, rhyme and a clear rhythm.
+- Use words a 2-year-old knows. Say the learning-goal words (numbers, letters, colours) slowly and clearly, and repeat them.
+- Include one simple action kids can copy (clap, hop, wave, breathe).
+- Be warm, positive and gentle. No fear, conflict, sarcasm, shouting, brands, links or ads.
+- Never copy or imitate existing rhymes or channels (no Twinkle Twinkle, Wheels on the Bus, Baby Shark, Cocomelon, etc.).{bedtime_note}
+
+VISUAL RULES (for every scene)
+- {C.KIDS_STYLE_PROMPT}, empty background without characters, no text, no watermarks.
+- One clear idea per scene, bright and uncluttered.
 
 Return ONE valid JSON object with EXACTLY these keys:
 {{
-  "title": "Short cheerful original title (2-6 words)",
+  "title": "short, friendly, max 5 words, no clickbait",
+  "mood": "{ 'calm_lullaby' if is_bedtime else 'playful' }",
+  "tempo_bpm": {tempo_bpm},
   "language": "{language}",
   "theme": "{topic['id']}",
-  "tempo_bpm": 96,
-  "mood": "playful",
-  "chorus": ["line 1", "line 2"],
-  "verses": [
-    ["v1 line 1", "v1 line 2"],
-    ["v2 line 1", "v2 line 2"],
-    ["v3 line 1", "v3 line 2"]
-  ],
   "sections": [
-    {{"name": "verse_1", "kind": "verse", "lines": ["v1 line 1", "v1 line 2"]}},
-    {{"name": "chorus_1", "kind": "chorus", "lines": ["line 1", "line 2"]}},
-    {{"name": "verse_2", "kind": "verse", "lines": ["v2 line 1", "v2 line 2"]}},
-    {{"name": "chorus_2", "kind": "chorus", "lines": ["line 1", "line 2"]}},
-    {{"name": "verse_3", "kind": "verse", "lines": ["v3 line 1", "v3 line 2"]}},
-    {{"name": "chorus_3", "kind": "chorus", "lines": ["line 1", "line 2"]}}
+    {{"name": "verse_1", "kind": "verse", "lines": ["line 1", "line 2", "line 3", "line 4"]}},
+    {{"name": "chorus_1", "kind": "chorus", "lines": ["chorus line 1", "chorus line 2"]}},
+    {{"name": "verse_2", "kind": "verse", "lines": ["line 1", "line 2", "line 3", "line 4"]}},
+    {{"name": "chorus_2", "kind": "chorus", "lines": ["chorus line 1", "chorus line 2"]}},
+    {{"name": "chorus_3", "kind": "chorus", "lines": ["chorus line 1", "chorus line 2"]}}
   ],
   "storyboard": [
     {{
       "scene_id": 1,
       "section": "verse_1",
-      "lines": ["v1 line 1"],
-      "visual_prompt": "bright pastel meadow with Pip Bunny holding a yellow watering can, gentle sunbeams",
+      "lines": ["line 1"],
+      "visual_prompt": "{C.KIDS_STYLE_PROMPT}, empty background without characters, cheerful scene matching {topic['theme']}",
       "action": "wave",
       "characters": ["{cast[0]}"],
-      "props": ["flower", "sun"],
-      "duration_hint_sec": 4.0
+      "props": ["star", "cloud"],
+      "duration_hint_sec": 4.2
     }}
   ]
 }}"""
 
 
 def validate_song(raw, target_seconds=90):
-    """Validate and normalize strict song + storyboard JSON."""
+    """Validate and normalize strict song + storyboard JSON (supports both full storyboard and compact scenes)."""
     if not isinstance(raw, dict):
         raise ValueError("Song output must be a JSON object")
     title = str(raw.get("title") or "").strip()
+    title_words = title.split()
+    if len(title_words) > 6:
+        title = " ".join(title_words[:5])
     if len(title) < 3:
         raise ValueError("Song title missing or too short")
 
-    chorus = [str(x).strip() for x in (raw.get("chorus") or []) if str(x).strip()]
-    if not 2 <= len(chorus) <= 4:
-        raise ValueError(f"Chorus must have 2-4 lines (got {len(chorus)})")
-
-    verses = []
-    for v in (raw.get("verses") or []):
-        lines = [str(x).strip() for x in (v or []) if str(x).strip()]
-        if lines:
-            verses.append(lines)
-    if not 3 <= len(verses) <= 4:
-        raise ValueError(f"Song must have 3-4 verses (got {len(verses)})")
-
     sections = raw.get("sections") or []
-    if not isinstance(sections, list) or len(sections) < 5:
-        raise ValueError("Song sections must include verses and repeated chorus")
+    if not isinstance(sections, list) or len(sections) < 4:
+        raise ValueError("Song sections must include 2+ verses and a repeated chorus")
 
     norm_sections = []
+    verses = []
+    chorus = list(raw.get("chorus") or [])
     chorus_count = 0
     for idx, sec in enumerate(sections):
         if not isinstance(sec, dict):
@@ -136,22 +127,47 @@ def validate_song(raw, target_seconds=90):
             raise ValueError(f"Section {idx} has empty lines")
         if kind == "chorus":
             chorus_count += 1
+            if not chorus:
+                chorus = list(lines)
+        else:
+            verses.append(lines)
         norm_sections.append({
             "name": str(sec.get("name") or f"{kind}_{idx + 1}").strip(),
             "kind": kind,
             "lines": lines,
         })
 
+    if not 2 <= len(verses) <= 4:
+        raise ValueError(f"Song must have 2-4 verses (got {len(verses)})")
+    if not 2 <= len(chorus) <= 4:
+        raise ValueError(f"Chorus must have 2-4 lines (got {len(chorus)})")
     if chorus_count < 2:
         raise ValueError(f"Chorus must appear at least twice (found {chorus_count})")
 
-    sb = raw.get("storyboard") or []
+    sb = raw.get("storyboard")
+    if not sb and isinstance(raw.get("scenes"), list):
+        # Auto-pair compact scenes with section lines
+        all_sec_lines = [(s["name"], ln) for s in norm_sections for ln in s["lines"]]
+        compact = raw["scenes"]
+        sb = []
+        for idx, (sec_name, ln) in enumerate(all_sec_lines):
+            sc_meta = compact[idx % len(compact)] if compact else {}
+            sb.append({
+                "scene_id": idx + 1,
+                "section": sec_name,
+                "lines": [ln],
+                "visual_prompt": sc_meta.get("visual_prompt", C.KIDS_STYLE_PROMPT),
+                "action": sc_meta.get("action", "bounce"),
+                "characters": sc_meta.get("characters", []),
+                "props": sc_meta.get("props", ["star", "cloud"]),
+                "duration_hint_sec": sc_meta.get("duration_hint_sec", 4.2),
+            })
+
     if not isinstance(sb, list) or len(sb) < 8:
-        raise ValueError(f"Storyboard must have at least 8 scenes (got {len(sb)})")
+        raise ValueError(f"Storyboard must have at least 8 scenes (got {len(sb or [])})")
 
     norm_sb = []
     sb_lines = []
-    syllable_warnings = []
     for i, sc in enumerate(sb):
         if not isinstance(sc, dict):
             raise ValueError(f"Storyboard scene {i} must be an object")
@@ -159,19 +175,17 @@ def validate_song(raw, target_seconds=90):
         if not 1 <= len(lines) <= 2:
             raise ValueError(f"Scene {i + 1} must have 1-2 lines (got {len(lines)})")
         for ln in lines:
-            syl = count_syllables(ln)
-            if syl < 5 or syl > 16:
-                raise ValueError(f"Lyric line syllable count out of bounds ({syl}, target 8-12): {ln}")
-            if syl < 7 or syl > 13:
-                syllable_warnings.append(f"'{ln}' ({syl} syl)")
+            wc = len(ln.split())
+            if wc < 2 or wc > 14:
+                raise ValueError(f"Lyric line word count out of bounds ({wc}, target 4-8): {ln}")
             sb_lines.append(ln)
-        dur = float(sc.get("duration_hint_sec") or 4.0)
+        dur = float(sc.get("duration_hint_sec") or 4.2)
         dur = max(3.0, min(5.5, dur))
         norm_sb.append({
             "scene_id": i + 1,
             "section": str(sc.get("section") or "verse_1"),
             "lines": lines,
-            "visual_prompt": str(sc.get("visual_prompt") or "").strip() or "cheerful sunny meadow with friendly cartoon animals",
+            "visual_prompt": str(sc.get("visual_prompt") or "").strip() or C.KIDS_STYLE_PROMPT,
             "action": str(sc.get("action") or "bounce").strip().lower(),
             "characters": [str(c).strip() for c in (sc.get("characters") or []) if str(c).strip()],
             "props": [str(p).strip() for p in (sc.get("props") or []) if str(p).strip()],
@@ -181,11 +195,9 @@ def validate_song(raw, target_seconds=90):
     sec_lines = [ln for sec in norm_sections for ln in sec["lines"]]
     if len(sb_lines) < len(sec_lines) * 0.8:
         raise ValueError(f"Storyboard only covers {len(sb_lines)}/{len(sec_lines)} song lines")
-    if len(syllable_warnings) > max(2, len(sb_lines) // 2):
-        raise ValueError("Too many lines far from 8-12 syllables: " + "; ".join(syllable_warnings[:3]))
 
     tempo = int(raw.get("tempo_bpm") or 96)
-    tempo = max(84, min(116, tempo))
+    tempo = max(64, min(116, tempo))
 
     return {
         "title": title,
@@ -202,119 +214,166 @@ def validate_song(raw, target_seconds=90):
 
 
 def stub_song(topic_bundle, language="english", target_seconds=90):
-    """Deterministic original song generator for offline tests (no API keys required)."""
+    """Deterministic Sunny Sprouts original song generator (2 verses + 3x chorus, 4-8 words/line)."""
     topic = topic_bundle["topic"]
     cast = topic_bundle["cast"]
     c0 = cast[0]
     c1 = cast[1] if len(cast) > 1 else cast[0]
-    c2 = cast[2] if len(cast) > 2 else c0
-
     cat = topic["category"]
+    is_bedtime = bool(topic_bundle.get("is_bedtime")) or cat == "bedtime"
+    tempo_bpm = int(topic_bundle.get("tempo_bpm") or (72 if is_bedtime else 96))
+
     if language == "hindi":
         chorus = [
-            "आओ मिलकर गाएँ प्यारा सा गीत आज",
-            "हँसते खेलते सीखें हम नयी बात आज",
+            "आओ मिलकर गाएँ प्यारा सा गीत",
+            "हँसते खेलते सीखें हर नयी रीत",
         ]
         verses = [
-            ["छोटा सा खरगोश कूदे हरी घास पर", "मीठे से सूरज की किरणें हैं पास पर"],
-            ["भालू दोस्त संग नाचें हम गोल-गोल", "प्यारे से शब्दों का बजता है ढोल"],
-            ["चिड़िया संग गाएँ हम मीठा तराना", "खुशियों से भर जाए छोटा आशियाना"],
+            ["छोटा खरगोश कूदे हरी घास पर", "ताली बजाएँ सब मिलकर पास पर", "मीठे से सूरज की किरणें आईं", "प्यारी सी सुबह खुशियाँ लाईं"],
+            ["भालू दोस्त संग नाचें गोल गोल", "प्यारे से शब्दों का बजता ढोल", "चिड़िया संग गाएँ मीठा तराना", "खुशियों से महके छोटा आशियाना"],
         ]
-        title = "खुशियों का प्यारा गीत"
+        title = "खुशियों का गीत"
     elif language == "hinglish":
         chorus = [
-            "Aao milke gaayein hum pyaara sa geet",
-            "Haste khelte seekhein har pal nayi reet",
+            "Clap your hands aur gaao geet",
+            "Seekhein saath hum pyaari reet",
         ]
         verses = [
-            ["Chhota bunny koode dekho hari ghaas par", "Meethi dhoop aayi hai sabke hi paas par"],
-            ["Milo bear sang naachein hum gol gol ghoom", "Taali bajaa kar ke macha dein hum dhoom"],
-            ["Tara bird ke sang gaayein meethe bol", "Khushiyon ka khul gaya pyaara sa dhol"],
+            ["Pip bunny koode hari ghaas par", "Dheere dheere seekho sab saath par", "Dekho red yellow blue aur green", "Pyaara sa hai yeh morning scene"],
+            ["Milo bear sang wave karo haath", "Tara bird gaaye sabke saath", "Haste khelte seekhein har baat", "Khushiyon se bhari hai yeh saath"],
         ]
-        title = "Chhote Dost Pyaara Geet"
+        title = "Pyaara Morning Geet"
     else:
-        theme_bank = {
+        bank = {
             "routines": (
-                "Warm Bubbles in the Tub",
+                "Splashy Bubble Bath",
                 [
-                    "Splash and giggle, bubbles float up high",
-                    "Clean and cozy underneath the sky",
+                    "Splash and clap, bubbles float high",
+                    "Clean and cozy, wave goodbye",
                 ],
                 [
-                    ["Dip your fingers in the gentle foam", "Warm and bubbly in our cozy home"],
-                    ["Wash your elbows, wash each tiny toe", "Watch the shiny soapy bubbles glow"],
-                    ["Wrap around a fluffy yellow towel", "Happy giggles from the sleepy owl"],
-                    ["Brush and sparkle till the smile is bright", "Cozy bedtime, hug and say goodnight"],
+                    [
+                        "Dip your fingers in warm foam",
+                        "Bubbles dance in our cozy home",
+                        "Wash your hands and wash toes",
+                        "Clap your hands, splashy nose",
+                    ],
+                    [
+                        "Rub a little soap so bright",
+                        "Rinse the bubbles warm and light",
+                        "Wrap up in a yellow towel",
+                        "Wave hello to sleepy owl",
+                    ],
+                ],
+            ),
+            "bedtime": (
+                "Soft Moon Lullaby",
+                [
+                    "Breathe in slow, close eyes tight",
+                    "Soft warm blanket, sweet goodnight",
+                ],
+                [
+                    [
+                        "Silver moon glows soft and low",
+                        "Gentle breezes rock so slow",
+                        "Tuck your cozy bear in bed",
+                        "Rest your sleepy little head",
+                    ],
+                    [
+                        "Quiet stars shine calm and bright",
+                        "Warm soft pillow feels just right",
+                        "Take one gentle breath with me",
+                        "Dreamy clouds float peacefully",
+                    ],
                 ],
             ),
             "colours": (
-                "Paintbox Morning Walk",
+                "Red Yellow Blue",
                 [
-                    "Look around and name each gentle hue",
-                    "Sunny yellow, leafy green, and blue",
+                    "Red and yellow, blue and green",
+                    "Clap for colours we have seen",
                 ],
                 [
-                    ["Red as berries in a wicker tray", "Bright and cheerful on a sunny day"],
-                    ["Yellow sunbeams dancing on the floor", "Golden flowers right outside the door"],
-                    ["Blue as puddles after morning rain", "Paper boats are sailing down the lane"],
-                    ["Green as clover where the bunnies hop", "Rainbow colours spinning like a top"],
+                    [
+                        "Point to red, a berry bright",
+                        "Point to yellow sun of light",
+                        "Say red slowly, red, red, red",
+                        "Wave your hands above your head",
+                    ],
+                    [
+                        "Look at blue up in the sky",
+                        "Look at green leaves drifting by",
+                        "Say blue slowly, blue and green",
+                        "Brightest colours ever seen",
+                    ],
                 ],
             ),
             "numbers": (
-                "Five Sunny Steps",
+                "Count Five Steps",
                 [
-                    "Count together, steady, slow, and bright",
-                    "Step and giggle in the morning light",
+                    "One two three four five today",
+                    "Hop and clap while we play",
                 ],
                 [
-                    ["One soft cloud is floating in the blue", "Two warm mittens waiting here for you"],
-                    ["Three round pebbles resting by the brook", "Four bright stickers in our picture book"],
-                    ["Five small acorns gathered on the ground", "Clap five times and turn yourself around"],
-                    ["Count again and wave a friendly hand", "Best explorers in the sunny land"],
+                    [
+                        "Count one cloud up in blue",
+                        "Count two shoes waiting for you",
+                        "Count three pebbles by the brook",
+                        "Count four flowers, take a look",
+                    ],
+                    [
+                        "Count five stars that softly shine",
+                        "Hop five times right in line",
+                        "Slowly count one, two, three",
+                        "Four and five, clap with me",
+                    ],
                 ],
             ),
         }
-        title, chorus, verses = theme_bank.get(
+        title, chorus, verses = bank.get(
             cat,
             (
-                topic.get("title_hint") or "Sunny Garden Friends",
+                " ".join((topic.get("title_hint") or "Sunny Garden Song").split()[:3]),
                 [
-                    "Clap your hands and sway from side to side",
-                    "Happy friends are smiling far and wide",
+                    "Clap your hands and sway today",
+                    "Smile together while we play",
                 ],
                 [
-                    ["Morning sunlight peeks behind the hill", "Gentle breezes whisper soft and still"],
-                    ["Step by step we learn a cheerful way", "Kind and curious through the sunny day"],
-                    ["Take a breath and share a friendly smile", "Play together for a happy while"],
-                    ["Wave goodbye beneath the golden glow", "Time to rest and watch the garden grow"],
+                    [
+                        "Morning sun shines soft and bright",
+                        "Warm and gentle golden light",
+                        "Step by step we learn together",
+                        "Happy friends in sunny weather",
+                    ],
+                    [
+                        "Take a breath and wave hello",
+                        "Kind and gentle as we grow",
+                        "Share a smile and hop around",
+                        "Sweetest song we ever found",
+                    ],
                 ],
             ),
         )
 
-    # Choose 3 or 4 verses depending on target duration
-    use_verses = verses[:4] if target_seconds >= 80 else verses[:3]
-    sections = []
-    for idx, v in enumerate(use_verses, start=1):
-        sections.append({"name": f"verse_{idx}", "kind": "verse", "lines": v})
-        sections.append({"name": f"chorus_{idx}", "kind": "chorus", "lines": list(chorus)})
+    sections = [
+        {"name": "verse_1", "kind": "verse", "lines": verses[0]},
+        {"name": "chorus_1", "kind": "chorus", "lines": list(chorus)},
+        {"name": "verse_2", "kind": "verse", "lines": verses[1]},
+        {"name": "chorus_2", "kind": "chorus", "lines": list(chorus)},
+        {"name": "chorus_3", "kind": "chorus", "lines": list(chorus)},
+    ]
 
-    # Build 1 line per scene so visuals stay in the 3-5s toddler pacing window
     song_secs = max(48.0, float(target_seconds) - C.INTRO_SECONDS - C.OUTRO_SECONDS)
-    raw_lines = []
-    for sec in sections:
-        for ln in sec["lines"]:
-            raw_lines.append((sec["name"], sec["kind"], ln))
-
-    # Add a joyful chorus reprise when needed so average scene length stays <= 5.0s
+    raw_lines = [(sec["name"], sec["kind"], ln) for sec in sections for ln in sec["lines"]]
     while song_secs / max(len(raw_lines), 1) > 4.9 and len(raw_lines) < 34:
         rep_idx = len([s for s in sections if s["kind"] == "chorus"]) + 1
         sections.append({"name": f"chorus_{rep_idx}", "kind": "chorus", "lines": list(chorus)})
         for ln in chorus:
             raw_lines.append((f"chorus_{rep_idx}", "chorus", ln))
 
-    dur_each = round(max(3.2, min(4.8, song_secs / len(raw_lines))), 2)
-    actions = ["bounce", "wave", "sway", "clap", "hop"]
-    props_pool = ["star", "flower", "cloud", "bubble", "sun", "leaf"]
+    dur_each = round(max(3.2, min(4.9, song_secs / len(raw_lines))), 2)
+    actions = ["sway", "breathe"] if is_bedtime else ["bounce", "wave", "clap", "hop", "sway"]
+    props_pool = ["moon", "star", "cloud"] if is_bedtime else ["star", "flower", "cloud", "bubble", "sun", "leaf"]
 
     storyboard = []
     for i, (sec_name, kind, ln) in enumerate(raw_lines):
@@ -325,12 +384,12 @@ def stub_song(topic_bundle, language="english", target_seconds=90):
             "section": sec_name,
             "lines": [ln],
             "visual_prompt": (
-                f"{C.KIDS_STYLE_PROMPT}, scene about {topic['theme']}, "
-                f"featuring {' and '.join(chars)}, cheerful daylight"
+                f"{C.KIDS_STYLE_PROMPT}, empty background without characters, "
+                f"scene about {topic['theme']}, gentle mood"
             ),
             "action": actions[i % len(actions)],
             "characters": chars,
-            "props": [props_pool[i % len(props_pool)], props_pool[(i + 2) % len(props_pool)]],
+            "props": [props_pool[i % len(props_pool)], props_pool[(i + 1) % len(props_pool)]],
             "duration_hint_sec": dur_each,
         })
 
@@ -339,10 +398,10 @@ def stub_song(topic_bundle, language="english", target_seconds=90):
             "title": title,
             "language": language,
             "theme": topic["id"],
-            "tempo_bpm": 96,
-            "mood": "playful",
+            "tempo_bpm": tempo_bpm,
+            "mood": "calm_lullaby" if is_bedtime else "playful",
             "chorus": chorus,
-            "verses": use_verses,
+            "verses": verses,
             "sections": sections,
             "storyboard": storyboard,
         },
